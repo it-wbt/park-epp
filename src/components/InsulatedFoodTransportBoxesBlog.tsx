@@ -18,11 +18,11 @@ export const foodTransportTakeaways = [
 
 export const foodTransportFaqs = [
   {
-    question:'What is the main EPP EPS difference for commercial food transport?',
+    question:'What is the main difference between EPP and EPS for commercial food transport?',
     answer:'EPP is commonly considered for reusable transport because its resilient bead structure can recover after impacts. EPS can provide insulation and cushioning, but a severe impact may crack or crush it. Compare complete boxes for the route, handling and cleaning needs.',
   },
   {
-    question:'Is EPP better than EPS for reusable insulated food delivery boxes?',
+    question:'Is molded EPP better than EPS for reusable insulated food delivery boxes?',
     answer:'EPP can be a better starting point when a commercial route involves repeated handling, returns and cleaning. EPS may suit a one-way format. The right choice depends on the finished design, temperature profile, operating costs and recovery plan.',
   },
   {
@@ -34,8 +34,8 @@ export const foodTransportFaqs = [
     answer:'All three names cover materials that may be used in insulated packaging, but formulations and finished designs differ. Compare the actual box for insulation, impact response, weight, cleaning, repair and expected use rather than assuming one material always performs best.',
   },
   {
-    question:'Can Park Nonwoven customize insulated EPP food transport box sizes for trays or containers?',
-    answer:'Park Nonwoven can discuss box dimensions and internal layouts around the containers or trays you use. Share drawings or measurements, payload details, handling route and cleaning process so the team can review the application and quote requirements.',
+    question:'Can Park Nonwoven customize insulated EPP food transport box sizes for specific trays or GN pans?',
+    answer:'Park Nonwoven can discuss a custom box sized around your tray or GN-pan dimensions. Share a drawing or measurements, payload details, handling route and cleaning process so the team can review the application and quote requirements.',
   },
 ];
 
@@ -56,6 +56,7 @@ export default function InsulatedFoodTransportBoxesBlog(){
       <h2>Is EPP Better Than EPS? (EPP vs. EPS, EPO &amp; PU Foam Comparison)</h2>
       <p><strong>For multi-trip commercial handling, EPP is often the first material worth evaluating.</strong> Its resilient structure can support reuse after impacts. EPS (often called Thermocol in India) can insulate and cushion, but a damaging impact may crack or crush it. The route, operating cost and return process still decide which is the better fit.</p>
       <p>“EPP vs EPS foam” is more than an insulation comparison. Assess the complete box, closure, fit, cleaning needs and loading method.</p>
+      <p>EPP is expanded polypropylene; EPS is expanded polystyrene. Both are lightweight cellular materials used in insulated packaging. Their polymer structure and finished geometry influence how a box responds to impact and repeated handling, while neither material name alone tells a buyer how well a specific container will perform.</p>
       <div className={styles.tableWrap} role="region" aria-label="Qualitative comparison of EPP, EPS, EPO and PU foam boxes" tabIndex={0}>
         <table>
           <thead><tr><th scope="col">Decision point</th><th scope="col">Molded EPP</th><th scope="col">EPS / Thermocol</th><th scope="col">EPO / PU foam</th></tr></thead>
@@ -70,6 +71,15 @@ export default function InsulatedFoodTransportBoxesBlog(){
         </table>
       </div>
       <p>EPP vs EPO and EPP vs PU foam comparisons need care: EPO and PU each cover different formulations and constructions. Ask for the exact material and finished-box evidence; performance does not transfer automatically to every size or closure.</p>
+      <h3>Thermal performance needs system validation</h3>
+      <p>Temperature retention comes from the complete packed assembly, not just the foam. When reviewing a sample, consider:</p>
+      <ul>
+        <li>Box wall thickness, lid fit and the way the closure limits air exchange</li>
+        <li>Payload size, starting temperature and how tightly containers fit inside</li>
+        <li>Coolant type and position, where the packing method uses coolant</li>
+        <li>Route duration, ambient conditions and how often staff open the box</li>
+      </ul>
+      <p>Ask your quality team to define the target temperature profile and test method. Evaluate the packed box as it will be used; an insulation claim by itself does not establish a safe temperature or holding time.</p>
     </section>
 
     <section id="box-formats" className={styles.section}>
