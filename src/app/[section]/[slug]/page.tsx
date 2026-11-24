@@ -83,10 +83,34 @@ export async function generateMetadata({params}:{params:Promise<{section:string,
  const archived=(section==='markets'&&!markets.some(m=>m.slug===slug))||(section==='products'&&!activeProducts.some(p=>p.slug===slug));
  return {title,description,...(archived?{robots:{index:false,follow:true}}:{}),alternates:{canonical:`/${section}/${slug}/`},openGraph:{title,description,...(section==='products'?{images:[{url:productVisual(products.find(p=>p.slug===slug)!),alt:title}]}:{}),...(section==='markets'&&industryStories[slug]?{images:[{url:industryStories[slug].heroImage,width:1440,height:960,alt:industryStories[slug].heroAlt}]}:{}),...(section==='resources'&&slug==='epp-vs-eps-durability-cost-reusability'?{images:[{url:'/images/epp-vs-eps-packaging.webp',width:1672,height:941,alt:'Molded EPP dunnage and EPS protective packaging'}]}:{}),url:`/${section}/${slug}/`,type:section==='resources'?'article':'website'}};
 }
-export default async function Detail({params}:{params:Promise<{section:string,slug:string}>}){const {section,slug}=await params;const row=tables[section as Section]?.find(x=>x.slug===slug);if(!row)notFound();const name='title' in row?row.title:row.name;const schema={'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Home',item:origin},{'@type':'ListItem',position:2,name:section,item:`${origin}/${section}/`},{'@type':'ListItem',position:3,name,item:`${origin}/${section}/${slug}/`}]};const crumbs=[{name:section.charAt(0).toUpperCase()+section.slice(1),href:`/${section}/`},{name}];
+export default async function Detail({params}:{params:Promise<{section:string,slug:string}>}){
+ const {section,slug}=await params;
+ const row=tables[section as Section]?.find(x=>x.slug===slug);
+ if(!row)notFound();
+ const name='title' in row?row.title:row.name;
+ const productForSchema=section==='products'?products.find(item=>item.slug===slug):undefined;
+ const breadcrumbSchema={'@type':'BreadcrumbList',itemListElement:[
+  {'@type':'ListItem',position:1,name:'Home',item:origin},
+  {'@type':'ListItem',position:2,name:section,item:`${origin}/${section}/`},
+  {'@type':'ListItem',position:3,name,item:`${origin}/${section}/${slug}/`},
+ ]};
+ const serviceSchema=productForSchema?{
+  '@type':'Service',
+  '@id':`${origin}/products/${productForSchema.slug}/#service`,
+  name:productForSchema.name,
+  description:productForSchema.summary,
+  serviceType:productForSchema.name,
+  provider:{'@type':'Organization',name:'PARK Nonwoven'},
+  areaServed:'Worldwide',
+  url:`${origin}/products/${productForSchema.slug}/`,
+ }:undefined;
+ const schema=serviceSchema
+  ?{'@context':'https://schema.org','@graph':[serviceSchema,breadcrumbSchema]}
+  :{'@context':'https://schema.org',...breadcrumbSchema};
+ const crumbs=[{name:section.charAt(0).toUpperCase()+section.slice(1),href:`/${section}/`},{name}];
  if(section==='products'){
   const product=products.find(item=>item.slug===slug)!;
-  // These are quote-only products: do not emit incomplete Product rich-result data.
+  // Quote-only product pages use Service markup, not incomplete Product rich-result data.
   return <><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema)}}/><div className="container"><Breadcrumb items={crumbs}/></div><EppProductDetail product={product}/></>;
  }
  if(section==='markets'&&industryStories[slug]){return <><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema)}}/><div className="container"><Breadcrumb items={crumbs}/></div><IndustryDetail story={industryStories[slug]}/></>;}
