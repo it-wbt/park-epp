@@ -9,6 +9,7 @@ const exploreLinks = [
   ['Our expertise', '/expertise/'],
   ['Resources & insights', '/resources/'],
   ['About PARK', '/about/'],
+  ['Certificates & awards', '/certifications/'],
 ];
 
 const socialLinks = [
@@ -27,6 +28,11 @@ export default function Footer() {
             <ResponsiveImage className={styles.logo} src="/images/park-nonwoven-logo.png" alt="PARK Nonwoven" width={768} height={126} loading="lazy"/>
           </Link>
           <p>EPP components · Protective packaging.<br/>Engineered polymer solutions.</p>
+          <div className={styles.credentials}>
+            <Link href="/certifications/#other-plant-certificates" aria-label="View IATF 16949 plant certificates"><ResponsiveImage src="/certificates/marks/iatf-mark.jpg" alt="" width={88} height={64} loading="lazy"/><span>IATF 16949</span></Link>
+            <Link href="/certifications/#karnal-certificates" aria-label="View ISO 9001, ISO 14001 and ISO 45001 certificates for the Begampur plant"><ResponsiveImage src="/certificates/marks/kvqa-mark.png" alt="" width={88} height={64} loading="lazy"/><span>ISO 9001 &middot; 14001 &middot; 45001</span></Link>
+            <Link href="/certifications/#karnal-certificates" aria-label="View ZED Gold certificate for the Begampur plant"><ResponsiveImage src="/certificates/marks/zed-gold-mark.png" alt="" width={88} height={64} loading="lazy"/><span>ZED Gold</span></Link>
+          </div>
         </div>
         <div className={styles.explore}>
           <h4>Explore</h4>

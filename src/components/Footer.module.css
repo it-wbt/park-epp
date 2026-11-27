@@ -111,3 +111,9 @@
  .bottom{font-size:10px;line-height:1.7;padding-top:18px;gap:6px}
  .bottom>span:last-child{display:none}
 }
+
+.credentials{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:330px;margin-top:22px}
+.credentials a{display:flex;flex-direction:column;gap:7px;min-width:0;padding:5px;border:1px solid #ffffff35;color:#e4f1f7;transition:background .2s,border-color .2s}
+.credentials a:hover{background:#ffffff10;border-color:#ffffff80}
+.credentials img{display:block;width:100%;height:64px;object-fit:contain;background:#fff}
+.credentials span{font-size:10px;line-height:1.35;text-align:center;min-height:27px}
