@@ -1,3 +1,4 @@
+import BrochureFeature from './BrochureFeature';
 import Link from 'next/link';
 import EppShowcase from './EppShowcase';
 import HomeContact from './HomeContact';
@@ -15,5 +16,5 @@ export default function Home(){
  <p className="epp-company-long">Its manufacturing network includes locations across Delhi NCR, Chennai, Pune, Gujarat and Bangalore, supported by in-house laboratory testing.</p>
  <p className="epp-company-long">PARK combines processes such as needle punching, stitch bonding, thermo-bonding and lamination with a focus on quality and responsible manufacturing. Its community initiatives include health check-ups and eye-care camps.</p>
  <Link className="text-link" href="/about/">Learn more about PARK Group<Icon kind="arrow"/></Link><div className="epp-range-proof" aria-label="PARK Group at a glance"><div><strong>1997</strong><span>Year founded</span></div><div><strong>Panipat</strong><span>Group headquarters</span></div><div><strong>12+</strong><span>Manufacturing plants</span></div></div></div></section>
- <ProductHighlights/><HomeResources/><HomeContact/></div>;
+ <ProductHighlights/><BrochureFeature headingId="home-brochure-title"/><HomeResources/><HomeContact/></div>;
 }

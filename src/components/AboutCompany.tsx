@@ -1,3 +1,4 @@
+import BrochureFeature from './BrochureFeature';
 import Link from 'next/link';
 import {Icon} from './ui';
 import {Breadcrumb} from './shared';
@@ -21,6 +22,7 @@ export default function AboutCompany() {
       <section><h3>Care beyond manufacturing</h3><p>Health check-ups and eye-care camps are part of PARK's community initiatives, alongside a commitment to environmentally responsible business practices.</p></section>
     </div></div></section>
     <section className={`${styles.container} ${styles.applications}`}><div><p className={styles.eyebrow}>PARK NONWOVEN EPP</p><h2>Group experience.<br/><span>Applied to your industry.</span></h2><p>Explore expanded polypropylene products for protection, insulation and lightweight components, shaped around the needs of your application.</p><Link className={styles.textLink} href="/products/">Explore all EPP products <Icon kind="arrow"/></Link></div><div className={styles.industryList}>{markets.map(market => <Link key={market.slug} href={`/markets/${market.slug}/`}><span>{market.name}</span><Icon kind="arrow"/></Link>)}</div></section>
+    <BrochureFeature headingId="about-brochure-title"/>
     <section className={styles.contact}><div className={styles.container}><p className={styles.eyebrow}>LET'S BUILD WHAT COMES NEXT</p><h2>Your next application.<br/>Our next conversation.</h2><div className={styles.contactBottom}><p>Bring your ideas, drawings and requirements.<br/>Start a conversation with the PARK team.</p><Link href="/contact/">Talk to our team <Icon kind="arrow"/></Link></div></div></section>
   </article>;
 }

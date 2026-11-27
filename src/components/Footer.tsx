@@ -37,6 +37,7 @@ export default function Footer() {
         <div className={styles.explore}>
           <h4>Explore</h4>
           {exploreLinks.map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}
+          <a href="/brochures/park-group-brochure.pdf" target="_blank" rel="noopener noreferrer">PARK Group brochure (PDF)</a>
         </div>
         <div className={styles.connect}>
           <h4>Connect with us</h4>
