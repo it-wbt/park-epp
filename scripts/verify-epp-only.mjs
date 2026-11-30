@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 const browser=await chromium.launch();
 const page=await browser.newPage({viewport:{width:1440,height:900}});
 const errors=[];page.on('pageerror',error=>errors.push(error.message));
-for(const path of ['/','/products/','/materials/','/expertise/','/materials/expanded-polypropylene/','/resources/','/markets/logistics-handling/','/resources/epp-grade-selection/']){
+for(const path of ['/','/products/','/materials/','/expertise/','/materials/expanded-polypropylene/','/resources/','/markets/logistics-handling/','/materials/epp-grade-selection/']){
  await page.goto('http://127.0.0.1:3001'+path,{waitUntil:'domcontentloaded'});
  assert.doesNotMatch(await page.locator('body').innerText(),/\bEPS\b|polystyrene|Plastic pallets|Industrial storage bins/);
  if(path==='/products/'){

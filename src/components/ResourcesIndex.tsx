@@ -28,7 +28,7 @@ export default function ResourcesIndex() {
         <p>Clear answers to common questions about EPP materials, packaging design and manufacturing.</p>
       </div>
       <div className={styles.articleGrid}>
-        {[...articles,...blogArticles].map(article=><Link className={styles.articleCard} key={article.slug} href={'href' in article?article.href:`/resources/${article.slug}/`}>
+        {[...articles,...blogArticles].map(article=><Link className={styles.articleCard} key={article.slug} href={'href' in article?article.href:article.slug==='epp-grade-selection'?'/materials/epp-grade-selection/':`/resources/${article.slug}/`}>
           <div className={styles.articleImage}>
             <ResponsiveImage src={article.heroImage} alt="" sizes="(max-width: 760px) 100vw, (max-width: 1100px) 50vw, 33vw"/>
           </div>

@@ -50,7 +50,7 @@ export default function HomeResources() {
         <div className={styles.tabs} role={enhanced ? 'tablist' : undefined} aria-label="Choose a guide">
           {featuredGuides.map((article, index) => <Link
             key={article.slug} ref={element => { guideTabs.current[index] = element; }}
-            id={`home-guide-tab-${index}`} className={styles.tab} href={`/resources/${article.slug}/`}
+            id={`home-guide-tab-${index}`} className={styles.tab} href={article.slug==='epp-grade-selection'?'/materials/epp-grade-selection/':`/resources/${article.slug}/`}
             role={enhanced ? 'tab' : undefined} aria-selected={enhanced ? selected === index : undefined}
             aria-controls={enhanced ? `home-guide-panel-${index}` : undefined}
             tabIndex={enhanced ? selected === index ? 0 : -1 : undefined} data-active={selected === index}
@@ -65,7 +65,7 @@ export default function HomeResources() {
             hidden={selected !== index} tabIndex={enhanced ? 0 : undefined}>
             <h3>{article.title}</h3>
             <p>{guidePreviews[index]}</p>
-            <Link className={styles.readGuide} href={`/resources/${article.slug}/`}>Read guide <Icon kind="arrow"/></Link>
+            <Link className={styles.readGuide} href={article.slug==='epp-grade-selection'?'/materials/epp-grade-selection/':`/resources/${article.slug}/`}>Read guide <Icon kind="arrow"/></Link>
           </div>)}
         </div>
       </div>
