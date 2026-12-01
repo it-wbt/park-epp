@@ -5,7 +5,7 @@ export const eppDunnageArticle = {
   category: 'Industrial returnable packaging',
   intro: 'Specify custom EPP trays and dunnage boxes around your parts, stacking loads and return route. Compare EPP, PU, corrugated and EPS before preparing a packaging brief.',
   bodyIntro: 'Custom EPP dunnage trays hold components in dedicated pockets through factory handling, transport and return journeys. Specify pocket geometry, select density around the standard 30–60 g/L returnable dunnage range, and compare moulded EPP with PU foam, corrugated board and EPS for protection, cleaning and repeated handling. Send PARK Nonwoven your CAD drawings, payload, pallet or tote footprint and cleaning conditions to request a custom quotation for your OEM or Tier-1 supply loop in India.',
-  readMinutes: 6,
+  readMinutes: 8,
   heroImage: '/images/products/branded/reusable-industrial-containers.webp',
   heroAlt: 'PARK Nonwoven EPP returnable industrial container with separate component compartments',
 };
@@ -14,11 +14,62 @@ export const eppDunnageDescription = 'Specify custom EPP trays, dunnage boxes an
 
 export const eppDunnageSections = [
   {id: 'what-is-dunnage', label: 'Dunnage and the return loop'},
+  {id: 'industry-applications', label: 'Industries and practical uses'},
+  {id: 'packaging-formats', label: 'Tray, insert or dunnage box?'},
   {id: 'epp-specifications', label: 'EPP benefits and specifications'},
   {id: 'material-comparison', label: 'EPP vs PU, corrugated and EPS'},
   {id: 'specify-custom-trays', label: 'Your custom tray checklist'},
   {id: 'quality-certifications', label: 'Quality and certifications'},
   {id: 'buyer-faqs', label: 'Buyer FAQs'},
+] as const;
+
+export const eppDunnageApplications = [
+  {
+    industry: 'Automotive and Tier-1 component supply',
+    parts: 'Machined housings, valves, brackets and finished trim components.',
+    journey: 'A supplier loads parts into dedicated pockets, sends the tray to the OEM, and receives the empty packaging for the next dispatch. Inside the plant, the same layout can present parts to inspection or assembly in a consistent orientation.',
+    design: 'Locate the component on suitable support surfaces, separate finished faces and leave access for unloading. Set the stacking load path through the tray supports so upper layers do not press on the parts.',
+    href: '/products/custom-cushioning-foams/',
+    link: 'Explore custom EPP protective inserts',
+  },
+  {
+    industry: 'EV battery cells and module handling',
+    parts: 'Cylindrical cells, battery modules and related subassemblies.',
+    journey: 'A cell tray keeps individual cells organised during controlled transfer between handling stations. Larger fitted inserts can locate a module inside its outer transport pack, with clearance around connectors and terminals.',
+    design: 'Specify cell pitch, orientation, removal access and electrical protection requirements. Choose and validate the grade and complete pack for the battery handling or shipping operation; pocket fit is one part of that specification.',
+    href: '/products/lithium-ion-cell-epp-trays/',
+    link: 'View lithium-ion cell EPP trays',
+  },
+  {
+    industry: 'Electronics and precision equipment',
+    parts: 'Hard drives, control units, sensors and instrument housings.',
+    journey: 'Shaped nests organise sensitive components for production handling or returnable transport. A separate pocket for each part reduces opportunities for components to knock against one another or be packed in the wrong orientation.',
+    design: 'Keep loads away from connectors and delicate projections, and provide a clear grip area. Include ESD and cleanliness requirements in the brief so the selected material and handling process can be checked against them.',
+    href: '/products/hard-disks-packaging/',
+    link: 'Explore EPP packaging for hard disks and electronics',
+  },
+  {
+    industry: 'HVAC, appliances and industrial assemblies',
+    parts: 'Fan motors, valve assemblies, small pumps and equipment housings.',
+    journey: 'Trays can carry groups of components from stores to assembly benches, while fitted inserts can adapt an existing reusable tote to a new part. The packaging layout should allow operators to identify, lift and replace components without disturbing adjacent parts.',
+    design: 'Account for uneven weight distribution, sharp edges, residual machining fluids and repeated loading. Use the actual loaded assembly to check support, handling access and stack stability.',
+    href: '/products/reusable-industrial-containers/',
+    link: 'View reusable industrial containers',
+  },
+  {
+    industry: 'Solar components and fragile surface handling',
+    parts: 'Solar cells in their specified carriers, small glass assemblies and finished components.',
+    journey: 'EPP supports and separators can be designed around an approved carrier or assembly to keep items positioned during movement and storage. The design starts with the surfaces that can safely take load and the clearances needed around fragile areas.',
+    design: 'Define edge support, contact pressure limits and any intermediate carrier before selecting the pocket geometry. Check the complete arrangement for the intended handling route rather than relying on a snug fit alone.',
+    href: '/products/solar-cells-packaging/',
+    link: 'Explore solar-cell packaging formats',
+  },
+] as const;
+
+export const eppDunnageFormats = [
+  {name: 'Moulded EPP dunnage tray', use: 'Choose a tray when a repeated part layout needs dedicated pockets, controlled orientation and a defined stacking pattern. Specify how operators lift the tray and how it sits on the next tray or pallet.'},
+  {name: 'Fitted EPP inserts', use: 'Choose inserts when you already have a tote, case or rack and need internal supports around a component. Provide the usable internal dimensions, lid clearance and attachment or retention requirements.'},
+  {name: 'EPP dunnage box', use: 'Choose a box format when the carrying container and component separation need to work together. Define loaded weight, hand access, lid arrangement, stacking and storage of empties.'},
 ] as const;
 
 export const eppDunnageTakeaways = [

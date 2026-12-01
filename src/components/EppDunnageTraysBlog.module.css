@@ -5,6 +5,22 @@
 .section h3{margin:24px 0 10px;font-size:20px;line-height:1.4;color:#174d57}
 .section p,.enquiry p{margin:0 0 16px;font-size:15px;line-height:1.85;color:#52696f}
 .section strong{color:#174d57}
+.applications{margin:24px 0}
+.application{padding:22px 0;border-top:1px solid #dce8e7}
+.application:first-child{padding-top:0;border-top:0}
+.application h3{margin:0 0 10px}
+.application .parts{color:#345b61}
+.application>a{display:inline-flex;align-items:center;gap:12px;font-size:13px;font-weight:650;line-height:1.7}
+.returnLoop{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;list-style:none;counter-reset:return-step;padding:0;margin:22px 0}
+.returnLoop li{counter-increment:return-step;min-width:0;padding:20px 16px;background:#f3f8f6;border:1px solid #dce8e7;border-radius:9px}
+.returnLoop li:before{content:counter(return-step,decimal-leading-zero);display:block;margin-bottom:12px;color:#08777c;font-size:11px;font-weight:700;letter-spacing:.08em}
+.returnLoop strong{display:block;font-size:15px;line-height:1.5;margin-bottom:8px}
+.returnLoop span{display:block;font-size:13px;line-height:1.75;color:#52696f}
+.formats{margin:24px 0;padding:4px 22px;background:#f7faf9;border:1px solid #dce8e7;border-radius:10px}
+.formats>div{padding:18px 0}
+.formats>div+div{border-top:1px solid #dce8e7}
+.formats h3{font-size:18px;margin:0 0 10px}
+.formats p{margin:0}
 .section a{color:#00747c;text-decoration:underline;text-underline-offset:3px}
 .enquiry p a{color:#00747c;text-decoration:underline;text-underline-offset:3px}
 .article a:focus-visible,.article summary:focus-visible{outline:3px solid #007b81;outline-offset:4px}
@@ -34,3 +50,4 @@
 .faq details p{margin:14px 0 0;font-size:14px}
 .enquiry{margin-top:36px}
 @media(max-width:760px){.section{margin-top:34px}.section h2,.enquiry h2{font-size:25px}.section h3{font-size:19px}.section p,.enquiry p{font-size:14px}.tableWrap th,.tableWrap td{padding:12px}.prompt,.enquiry{padding:22px 18px}.faq details{padding:17px}.faq summary{font-size:14px}.figure img{max-height:280px}.specTable th{min-width:100px}.prompt a,.enquiry>a{font-size:12px}}
+@media(max-width:760px){.returnLoop{grid-template-columns:1fr;gap:10px}.returnLoop li{padding:18px}.returnLoop li:before{margin-bottom:8px}.application{padding:20px 0}.formats{padding:2px 18px}.formats h3{font-size:18px}}
