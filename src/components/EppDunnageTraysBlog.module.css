@@ -6,6 +6,7 @@
 .section p,.enquiry p{margin:0 0 16px;font-size:15px;line-height:1.85;color:#52696f}
 .section strong{color:#174d57}
 .section a{color:#00747c;text-decoration:underline;text-underline-offset:3px}
+.enquiry p a{color:#00747c;text-decoration:underline;text-underline-offset:3px}
 .article a:focus-visible,.article summary:focus-visible{outline:3px solid #007b81;outline-offset:4px}
 .figure{max-width:620px;margin:28px auto}
 .figure img{display:block;width:100%;height:auto;max-height:360px;object-fit:contain;padding:16px;background:#f3f7f8;border-radius:10px;box-sizing:border-box}

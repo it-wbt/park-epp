@@ -33,6 +33,6 @@ export default function EppDunnageTraysArticle() {
     <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(structuredData).replace(/</g,'\\u003c')}}/>
     <div className="container"><Breadcrumb items={[{name:'Resources',href:'/resources/'},{name:'Buying guide'}]}/></div>
     <ResourceBlogHeader category={article.category} title={article.title} intro={article.bodyIntro} readMinutes={article.readMinutes}/>
-    <ResourceBlogLayout sections={eppDunnageSections} takeaways={eppDunnageTakeaways}><EppDunnageTraysBlog/></ResourceBlogLayout>
+    <ResourceBlogLayout sections={eppDunnageSections} takeaways={eppDunnageTakeaways} takeawaysHeading="Key Engineering Takeaways"><EppDunnageTraysBlog/></ResourceBlogLayout>
   </>;
 }

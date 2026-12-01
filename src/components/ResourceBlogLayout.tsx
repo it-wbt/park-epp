@@ -4,11 +4,11 @@ import styles from './ResourceBlogLayout.module.css';
 
 export type ResourceBlogSectionLink={id:string,label:string};
 
-export default function ResourceBlogLayout({sections,takeaways,children}:{sections:readonly ResourceBlogSectionLink[],takeaways:readonly string[],children:ReactNode}){
+export default function ResourceBlogLayout({sections,takeaways,children,takeawaysHeading='What to keep in mind'}:{sections:readonly ResourceBlogSectionLink[],takeaways:readonly string[],children:ReactNode,takeawaysHeading?:string}){
   return <div className={styles.layout} id="article-content">
     <div className={styles.main}>
       <div className={styles.takeaways}>
-        <span className={styles.eyebrow}>What to keep in mind</span>
+        <span className={styles.eyebrow}>{takeawaysHeading}</span>
         {takeaways.map(item=><p key={item}><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10 4 4 8-8" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>{item}</p>)}
       </div>
       {children}
