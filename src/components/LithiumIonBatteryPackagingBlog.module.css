@@ -3,12 +3,16 @@
 .sectionIndex{display:block;margin:0 0 10px;color:#0a7b7d;font-size:10px;letter-spacing:1px}
 .section h2,.question h2{margin:0 0 19px;color:var(--deep);font-size:28px;line-height:1.3;letter-spacing:-.7px}
 .section p{margin:0 0 14px;color:#52696f;font-size:15px;line-height:1.85}
+.section .answer,.enquiry .answer{margin:0 0 20px;color:#345b61;font-size:15px;line-height:1.85}
 .section strong{color:#174d57}
 .section a{color:#00747c;text-decoration:underline;text-underline-offset:3px}
 .section a:hover{color:#0a555c}
+.enquiry p a{color:#00747c;text-decoration:underline;text-underline-offset:3px}
+.article a:focus-visible,.article summary:focus-visible{outline:3px solid #007b81;outline-offset:4px}
 .tableWrap{overflow-x:auto;margin:24px 0 28px;border:1px solid #dce8e7;border-radius:10px;background:#fff;overscroll-behavior-inline:contain}
 .tableWrap:focus-visible{outline:3px solid #007b81;outline-offset:3px}
 .tableWrap table{width:100%;min-width:720px;border-collapse:collapse;font-size:13px;line-height:1.65}
+.tableWrap caption{padding:14px 16px;text-align:left;background:#f3f8f6;color:#174d57;font-weight:600}
 .tableWrap th,.tableWrap td{padding:14px 16px;text-align:left;vertical-align:top;border-top:1px solid #dce8e7}
 .tableWrap thead th{background:#eaf3f0;color:#123c47;font-size:12px;font-weight:650}
 .tableWrap tbody th[scope=row]{min-width:145px;background:#fbfcfc;color:#174d57;font-weight:600}

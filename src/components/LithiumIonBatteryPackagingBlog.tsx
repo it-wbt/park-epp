@@ -1,150 +1,114 @@
 import Link from 'next/link';
+import {batteryBlogSections,batteryEngineeringFaqs} from '../lib/battery-blog-content';
 import styles from './LithiumIonBatteryPackagingBlog.module.css';
 
-export const lithiumBatteryGuideSections=[
-  {id:'regulations',label:'Transport regulations'},
-  {id:'requirements',label:'Inner and outer protection'},
-  {id:'packing-steps',label:'How to package batteries'},
-  {id:'epp-trays',label:'When EPP trays may suit'},
-  {id:'checklist',label:'Pre-shipment checklist'},
-  {id:'faqs',label:'Frequently asked questions'},
-] as const;
-
+export const lithiumBatteryGuideSections=batteryBlogSections.map(({id,label})=>({id,label}));
+export const lithiumBatteryFaqs=batteryEngineeringFaqs;
 export const lithiumBatteryTakeaways=[
-  'Confirm the battery type, condition and shipping route before selecting packaging.',
-  'Use an EPP tray only when it fits the shipper’s approved package design.',
-  'Share your cell or module dimensions with Park Nonwoven to discuss a custom tray.',
+  'Use EPP battery trays for defined cell positioning and repeated handling; compare molded pulp under the same humidity and load conditions.',
+  'Choose density with pocket geometry, payload and stack loads rather than cell format alone.',
+  'Specify electrical properties and transport requirements separately, then validate the complete loaded pack.',
 ];
 
-export const lithiumBatteryFaqs = [
-  {
-    question: 'What are the main lithium battery packaging requirements?',
-    answer: 'Protect terminals and prevent damaging contact or movement. The exact inner packaging, outer box, labels and documents depend on battery type, condition and route. Ask your dangerous-goods shipper to confirm the current instructions.',
-  },
-  {
-    question: 'How do I package lithium-ion batteries for shipping?',
-    answer: 'First confirm the battery classification and shipping route. Then follow the matching instructions for terminal protection, inner tray, outer box and labels. Use an EPP tray only when the approved package design allows it.',
-  },
-  {
-    question: 'Are EPP trays better than EPS for battery handling?',
-    answer: 'EPP can be moulded to fit a cell layout and designed for return trips. EPS may crack after impact. Compare samples, handling needs and cost; neither material alone proves shipping compliance.',
-  },
-  {
-    question: 'What is the difference between UN 3480 and UN 3481?',
-    answer: 'UN 3480 is lithium-ion batteries shipped by themselves; UN 3481 is lithium-ion batteries packed with or contained in equipment. Confirm the actual configuration with the shipper.',
-  },
-  {
-    question: 'Can Park Nonwoven make EPP trays from our CAD drawing?',
-    answer: 'Yes. Park Nonwoven can discuss a custom-moulded tray using your cell or module dimensions, CAD drawing or sketch. Share quantity and handling needs for a quote. The tray itself does not approve a regulated shipment.',
-  },
-];
-
-function CheckMark(){
-  return <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10 4 4 8-8" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>;
+function SectionHeading({id}:{id:typeof batteryBlogSections[number]['id']}) {
+  const index=batteryBlogSections.findIndex(section=>section.id===id);
+  const section=batteryBlogSections[index];
+  return <><span className={styles.sectionIndex}>{String(index+1).padStart(2,'0')}</span><h2>{section.question}</h2><p className={styles.answer}>{section.answer}</p></>;
 }
+function CheckMark(){return <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10 4 4 8-8" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>;}
 
 export default function LithiumIonBatteryPackagingBlog() {
-  return (
-    <article className={styles.article}>
-          <section className={styles.section} id="regulations">
-            <span className={styles.sectionIndex}>01</span>
-            <h2>Understanding Lithium-Ion Battery Transport Regulations (UN 3480, UN 3481 &amp; UN 38.3)</h2>
-            <p>These UN numbers tell the shipper which battery is in the package and how it is packed. Lithium-ion and lithium-metal are different battery types, so they use different numbers.</p>
-            <div className={styles.tableWrap} role="region" aria-label="Lithium battery UN number classifications" tabIndex={0}>
-              <table>
-                <thead><tr><th scope="col">UN number</th><th scope="col">Battery type</th><th scope="col">Typical configuration</th></tr></thead>
-                <tbody>
-                  <tr><th scope="row">UN 3480</th><td>Lithium-ion</td><td>Batteries shipped by themselves</td></tr>
-                  <tr><th scope="row">UN 3481</th><td>Lithium-ion</td><td>Batteries packed with equipment or contained in equipment</td></tr>
-                  <tr><th scope="row">UN 3090</th><td>Lithium metal</td><td>Batteries shipped by themselves</td></tr>
-                  <tr><th scope="row">UN 3091</th><td>Lithium metal</td><td>Batteries packed with equipment or contained in equipment</td></tr>
-                </tbody>
-              </table>
-            </div>
-            <p><strong>UN 38.3</strong> is a set of tests for a battery design before transport. It checks the cell or battery, not the EPP tray. Ask the battery supplier for its test summary. Shipping rules also change by route: ADR may apply on road journeys, the IMDG Code covers sea freight, and air freight follows ICAO rules and carrier requirements, often using IATA instructions. For 2026, standalone UN 3480 air shipments have a 30% state-of-charge limit unless the required State approvals allow otherwise. Ask your dangerous-goods shipper which rule applies to your shipment before packing.</p>
-          </section>
+  return <article className={styles.article}>
+    <section className={styles.section} id="fiber-comparison">
+      <SectionHeading id="fiber-comparison"/>
+      <p>EPP foam and molded fiber/pulp are different packaging materials. The choice for an EV battery production loop starts with moisture exposure, repeated loading and the ability to keep cells supported in the same position after each journey.</p>
+      <div className={styles.tableWrap} role="region" aria-label="EPP foam versus molded fiber and pulp for EV battery packaging" tabIndex={0}>
+        <table><caption>Engineering comparison for battery trays and returnable dunnage</caption><thead><tr><th scope="col">Buyer requirement</th><th scope="col">Standard molded fiber/pulp</th><th scope="col">Molded EPP foam</th></tr></thead><tbody>
+          <tr><th scope="row">Moisture resistance</th><td>Untreated fibers absorb moisture; stiffness and compression strength can change. Coated or reinforced grades need separate assessment.</td><td>Closed-cell EPP resists water uptake. Confirm the selected grade and tray against the actual fluids, wash cycle and drying process.</td></tr>
+          <tr><th scope="row">Structural vibration damping</th><td>Support ribs can cushion a load, but moisture, crushing or fatigue can change their stiffness and the pack's vibration response.</td><td>Resilient pockets support repeated handling. Validate transmitted vibration and retention with the real cells; density alone does not establish damping performance.</td></tr>
+          <tr><th scope="row">Reusable dunnage loops</th><td>Ordinary pulp trays are a weak fit for repeated wet cleaning or for reuse after permanent deformation. Assess any specialist reusable design separately.</td><td>Moulded supports can be designed for cleaning, inspection and repeated returns, with acceptance criteria for worn or damaged pockets.</td></tr>
+        </tbody></table>
+      </div>
+      <p>Fiber packaging can still work for a suitably protected dry shipment. The reason to switch to EPP is a defined handling requirement, not a claim that every pulp design fails. Compare finished packs after conditioning, vibration and the intended reuse cycle.</p>
+    </section>
 
-          <section className={styles.section} id="requirements">
-            <span className={styles.sectionIndex}>02</span>
-            <h2>Key Lithium Battery Packaging Requirements: Inner vs. Outer Protection</h2>
-            <p>Think of the package as two parts. The inner tray holds and separates the cells. The outer box protects the full load and must meet the shipping instruction. A suitable outer box does not automatically make the inside layout correct.</p>
-            <ul className={styles.checklist}>
-              <li><CheckMark/><span><strong>Cover the terminals:</strong> stop exposed contacts from touching other cells or conductive items when the rules require it.</span></li>
-              <li><CheckMark/><span><strong>Keep cells in place:</strong> use pockets, dividers or other approved restraint to prevent harmful movement.</span></li>
-              <li><CheckMark/><span><strong>Cushion the load:</strong> consider product weight, fragile areas and the handling route; test the complete packed load.</span></li>
-              <li><CheckMark/><span><strong>Choose the right outer box:</strong> follow the rule for the specific shipment. An EPP tray does not replace required shipping packaging.</span></li>
-            </ul>
-            <p>Park Nonwoven can discuss a tray layout around your cell dimensions, quantity per tray and handling process. Your dangerous-goods shipper should confirm that the chosen tray and outer box are permitted for the shipment.</p>
-          </section>
+    <section className={styles.section} id="density-selection">
+      <SectionHeading id="density-selection"/>
+      <p>PARK's published EPP portfolio includes density options of 20-200 g/L. This is a general material range, not a battery-tray recommendation. Select the actual grade around the cell, pocket layout and validation plan using the <Link href="/materials/epp-grade-selection/">EPP grade-selection guide</Link>.</p>
+      <div className={styles.tableWrap} role="region" aria-label="Density selection inputs for cylindrical and prismatic battery cells" tabIndex={0}><table><thead><tr><th scope="col">Cell format</th><th scope="col">Geometry to specify</th><th scope="col">Validation focus</th></tr></thead><tbody>
+        <tr><th scope="row">Cylindrical cells</th><td>Cell diameter and height, pocket pitch, support depth, removal access and terminal clearance. State the actual dimensions for formats such as 18650, 21700 or 4680.</td><td>Retention without excessive contact force, movement under vibration and the load path through stacked trays.</td></tr>
+        <tr><th scope="row">Prismatic cells and modules</th><td>Envelope dimensions, tolerances, permitted support faces, connector positions, loaded weight and required clearance.</td><td>Load distribution, restraint, protection of vulnerable surfaces and stack stability over the agreed dwell time.</td></tr>
+      </tbody></table></div>
+      <p>For <Link href="/products/lithium-ion-battery-packaging/">custom EPP lithium-ion battery trays</Link>, send the drawing and loading arrangement rather than selecting a density from the cell shape alone. Pocket geometry and the outer pack are part of the same engineering decision.</p>
+    </section>
 
-          <section className={styles.section} id="packing-steps">
-            <span className={styles.sectionIndex}>03</span>
-            <h2>How to Package Lithium-Ion Batteries for Shipping in 5 Steps</h2>
-            <ol className={styles.steps}>
-              <li><strong>Identify the battery.</strong> Note its chemistry, cell or module type, watt-hour rating, quantity and condition. Get specialist advice before shipping a damaged or defective battery.</li>
-              <li><strong>Confirm how it will travel.</strong> Tell your dangerous-goods shipper the origin, destination and whether the shipment goes by road, sea or air. Ask which packing instruction and state-of-charge limit apply.</li>
-              <li><strong>Plan the inner tray.</strong> Share cell dimensions, weight, quantity per tray and terminal locations. Park Nonwoven can discuss a custom-moulded <strong>EPP tray</strong> for positioning and handling, if the shipment rules allow it.</li>
-              <li><strong>Select the outer packaging.</strong> Choose the box and any extra cushioning required by the shipper. Check that cells stay in place and the packed load suits the handling route.</li>
-              <li><strong>Finish the shipping paperwork.</strong> Apply Class 9 labels, lithium battery marks and other documents where required. Ask the shipper which test summary, safety data sheet (SDS) or declaration to provide.</li>
-            </ol>
-            <p>Before ordering custom tooling, send Park Nonwoven a drawing or sketch, the cell or module size, quantity per tray and intended handling route. Your shipping specialist can confirm compliance details at the same time.</p>
-          </section>
+    <section className={styles.section} id="regulations">
+      <SectionHeading id="regulations"/>
+      <div className={styles.tableWrap} role="region" aria-label="Lithium battery UN number classifications" tabIndex={0}><table><thead><tr><th scope="col">UN number</th><th scope="col">Battery type</th><th scope="col">Typical configuration</th></tr></thead><tbody>
+        <tr><th scope="row">UN 3480</th><td>Lithium-ion</td><td>Batteries shipped by themselves</td></tr>
+        <tr><th scope="row">UN 3481</th><td>Lithium-ion</td><td>Batteries packed with equipment or contained in equipment</td></tr>
+        <tr><th scope="row">UN 3090</th><td>Lithium metal</td><td>Batteries shipped by themselves</td></tr>
+        <tr><th scope="row">UN 3091</th><td>Lithium metal</td><td>Batteries packed with equipment or contained in equipment</td></tr>
+      </tbody></table></div>
+      <p>UN 38.3 concerns tests for the cell or battery design. Obtain the battery supplier's test summary and confirm the route-specific requirements with your dangerous-goods specialist. Air, sea and road transport can require different packing instructions, state-of-charge limits, marks and documents.</p>
+    </section>
 
-          <section className={styles.section} id="epp-trays">
-            <span className={styles.sectionIndex}>04</span>
-            <h2>When Molded EPP Trays May Suit Battery Handling</h2>
-            <p>Choose packaging around how your cells will be handled. A custom EPP tray can be moulded with pockets to match a product layout and may suit a return route. The right option depends on the cell, shipment and handling conditions. Test the finished pack before relying on it for impact protection. EPP trays are not fire-containment systems and do not prove shipping compliance.</p>
-            <div className={styles.tableWrap} role="region" aria-label="Comparison of EPP, EPS and corrugated packaging" tabIndex={0}>
-              <table>
-                <thead><tr><th scope="col">Decision point</th><th scope="col">Molded EPP</th><th scope="col">EPS / Thermocol</th><th scope="col">Corrugated cardboard</th></tr></thead>
-                <tbody>
-                  <tr><th scope="row">Handling and impact</th><td>Can be moulded to locate products; test the finished tray with the real load.</td><td>May crack after impact; check the grade and use.</td><td>Can crush and lose cushioning; check the box and route.</td></tr>
-                  <tr><th scope="row">Water and oils</th><td>May limit water uptake. Check chemical and oil compatibility for the selected grade.</td><td>Check the part and exposure conditions.</td><td>Moisture can weaken board strength.</td></tr>
-                  <tr><th scope="row">Clean handling</th><td>No paper fibres, but inspect for wear and set a cleanliness level.</td><td>Damaged beads can break away; set inspection rules.</td><td>Paper fibres or dust may matter in sensitive areas.</td></tr>
-                  <tr><th scope="row">Temperature</th><td>Check grade and finished-tray data. Do not assume a general -40 to +110 degree C range.</td><td>Check grade data and actual exposure.</td><td>Heat and moisture can affect strength.</td></tr>
-                  <tr><th scope="row">Reuse</th><td>Can be designed for return trips; test expected cycle life. 100+ trips is not guaranteed.</td><td>Often used once; inspect before reuse.</td><td>Often used once; inspect before reuse.</td></tr>
-                </tbody>
-              </table>
-            </div>
-            <p>Park Nonwoven offers custom <Link href="/products/lithium-ion-cell-epp-trays/">EPP trays for lithium-ion cells</Link>, including cylindrical formats such as 18650, 21700 and 4680, and prismatic formats. For larger assemblies, see <Link href="/products/lithium-ion-battery-packaging/">EPP battery-module packaging</Link>. Share your dimensions and quantity so the team can discuss a design and quote.</p>
-            <p>If you need anti-static or a specific fire-test rating, tell Park Nonwoven which requirement applies. Ask for grade and finished-part test documents; do not assume EPP automatically meets an ESD or fire standard.</p>
-          </section>
+    <section className={styles.section} id="requirements">
+      <SectionHeading id="requirements"/>
+      <ul className={styles.checklist}>
+        <li><CheckMark/><span><strong>Terminal protection:</strong> identify every exposed contact and the measures required to prevent short circuits.</span></li>
+        <li><CheckMark/><span><strong>Cell restraint:</strong> define pockets, separation and clearances that control harmful movement without loading vulnerable surfaces.</span></li>
+        <li><CheckMark/><span><strong>Stack load path:</strong> carry loads through the designed supports rather than terminals, connectors or adjacent cells.</span></li>
+        <li><CheckMark/><span><strong>Outer-pack integration:</strong> provide the usable internal box or tote dimensions, closures and the permitted loaded configuration.</span></li>
+      </ul>
+      <p>For returnable production handling, also specify how operators load, identify and remove cells. For regulated shipments, have the responsible specialist confirm the complete inner and outer packaging arrangement.</p>
+    </section>
 
-          <section className={styles.section} id="checklist">
-            <span className={styles.sectionIndex}>05</span>
-            <h2>Quick Pre-Shipment Lithium Battery Packaging Checklist</h2>
-            <ul className={styles.checklist}>
-              <li><CheckMark/><span>Battery chemistry, UN number, condition and watt-hour rating are confirmed.</span></li>
-              <li><CheckMark/><span>Route, mode, carrier, state of charge and current packing instruction are checked.</span></li>
-              <li><CheckMark/><span>Terminals are protected and cells are separated where the instruction requires it.</span></li>
-              <li><CheckMark/><span>The complete pack controls movement and has suitable, verified cushioning.</span></li>
-              <li><CheckMark/><span>Outer packaging, labels, marks and documents match the shipment configuration.</span></li>
-              <li><CheckMark/><span>Packaging inspection, return and retirement criteria are clear for reusable trays.</span></li>
-            </ul>
-          </section>
+    <section className={styles.section} id="packing-steps">
+      <SectionHeading id="packing-steps"/>
+      <ol className={styles.steps}>
+        <li><strong>Identify the battery.</strong> Record chemistry, cell or module type, watt-hour rating, quantity and condition. Refer damaged or defective batteries to a specialist before packing.</li>
+        <li><strong>Confirm the route.</strong> Provide origin, destination, transport modes and carrier. Confirm the current classification, packing instruction and any applicable state-of-charge limits.</li>
+        <li><strong>Design the inner tray.</strong> Document dimensions, weight, terminal positions, quantity per tray and unloading access. Check pocket retention with representative parts.</li>
+        <li><strong>Evaluate the complete pack.</strong> Combine the tray with the required outer packaging and protection, then perform the agreed mechanical and handling validation.</li>
+        <li><strong>Release the shipment.</strong> Check marks, labels and documentation against the applicable instructions and retain the required records.</li>
+      </ol>
+    </section>
 
-          <section className={`${styles.section} ${styles.question}`} id="faqs">
-            <span className={styles.sectionIndex}>06</span>
-            <h2>Frequently Asked Questions</h2>
-            {lithiumBatteryFaqs.map(({question, answer},index) => <details key={question} open={index===0}>
-              <summary>{question}</summary><p>{answer}</p>
-            </details>)}
-          </section>
+    <section className={styles.section} id="epp-trays">
+      <SectionHeading id="epp-trays"/>
+      <p>A repeated production loop needs a tray that remains usable after loading, transport, unloading, cleaning and inspection. Agree those conditions before selecting pocket layout and material. Compare finished designs for cell movement and wear after representative cycles.</p>
+      <p>For larger assemblies, <Link href="/products/lithium-ion-battery-packaging/">moulded EPP battery module packaging</Link> can be developed around support faces, connector clearances and the outer container. Keep the requested electrical, cleanliness and transport performance in the same brief.</p>
+      <p>If anti-static, conductive or fire-performance properties are required, specify the test and acceptance criteria for the selected grade and finished assembly. Standard EPP does not automatically establish an ESD rating or provide a fire-containment system.</p>
+    </section>
 
-          <section className={styles.enquiry}>
-            <span className={styles.eyebrow}>From your application to a clear brief</span>
-            <h2>Need a custom EPP battery tray?</h2>
-            <p>Share these details so Park Nonwoven can discuss a practical tray design and quote:</p>
-            <ul>
-              <li>Cell or module dimensions, CAD drawing or sketch</li>
-              <li>Product weight and number of cells per tray</li>
-              <li>Required quantity and whether trays will return for reuse</li>
-              <li>How the product will be handled or shipped</li>
-              <li>Any known outer-box, ESD or other packaging requirements</li>
-            </ul>
-            <p>Your shipper should confirm shipment classification and dangerous-goods approval.</p>
-            <div><Link href="/markets/logistics-handling/">Explore logistics and handling</Link><Link href="/contact/">Contact Park Nonwoven</Link></div>
-          </section>
-    </article>
-  );
+    <section className={styles.section} id="checklist">
+      <SectionHeading id="checklist"/>
+      <ul className={styles.checklist}>
+        <li><CheckMark/><span>Battery chemistry, UN number, condition and watt-hour rating are confirmed.</span></li>
+        <li><CheckMark/><span>Route, mode, carrier and current packing instructions have been checked.</span></li>
+        <li><CheckMark/><span>Terminals, connectors, cell separation and removal clearances match the approved design.</span></li>
+        <li><CheckMark/><span>Loaded-pack validation covers retention, vibration, stacking and the agreed handling exposure.</span></li>
+        <li><CheckMark/><span>Outer packaging, closures, marks, labels and documents match the shipment configuration.</span></li>
+        <li><CheckMark/><span>Returnable trays have defined cleaning, inspection and replacement criteria.</span></li>
+      </ul>
+    </section>
+
+    <section className={`${styles.section} ${styles.question}`} id="faqs">
+      <SectionHeading id="faqs"/>
+      {lithiumBatteryFaqs.map(({question,answer},index)=><details key={question} open={index===0}><summary>{question}</summary><p>{answer}</p></details>)}
+    </section>
+
+    <section className={styles.enquiry} id="request-quote">
+      <SectionHeading id="request-quote"/>
+      <ul>
+        <li>Cell or module CAD, dimensions, tolerances and terminal positions</li>
+        <li>Individual weight, loaded tray weight, cavity count and stacking loads</li>
+        <li>Outer-container footprint, unloading access and route conditions</li>
+        <li>Cleaning, electrical requirements, return arrangements and expected quantity</li>
+      </ul>
+      <p>When shortlisting an <Link href="/products/lithium-ion-battery-packaging/">EV battery dunnage manufacturer in India</Link>, start with this engineering brief. PARK can review the application and discuss the design, tooling requirements and project-specific quotation.</p>
+      <div><Link href="/contact/">Request a custom battery-packaging quote</Link></div>
+    </section>
+  </article>;
 }

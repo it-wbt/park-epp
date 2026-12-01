@@ -85,10 +85,10 @@ export default function EppDunnageTraysBlog() {
       {eppDunnageFaqs.map(({question,answer})=><details key={question}><summary>{question}</summary><p>{answer}</p></details>)}
     </section>
 
-    <RelatedBlogProducts slugs={['reusable-industrial-containers','custom-cushioning-foams','lithium-ion-cell-epp-trays']} imageAlts={{
+    <RelatedBlogProducts slugs={['reusable-industrial-containers','custom-cushioning-foams','lithium-ion-battery-packaging']} imageAlts={{
       'reusable-industrial-containers':'Moulded EPP reusable industrial container with component dividers',
       'custom-cushioning-foams':'Custom-moulded EPP protective cushioning foam inserts for industrial parts',
-      'lithium-ion-cell-epp-trays':'Moulded EPP cell-handling trays with individual cylindrical cell pockets',
+      'lithium-ion-battery-packaging':'Moulded EPP battery packaging for cell and module handling',
     }}/>
 
     <section className={styles.enquiry} aria-labelledby="dunnage-enquiry-heading">

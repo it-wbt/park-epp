@@ -10,6 +10,26 @@
       "source": "/resources/epp-grade-selection/",
       "destination": "/materials/epp-grade-selection/",
       "statusCode": 301
+    },
+    {
+      "source": "/products/lithium-ion-cell-epp-trays",
+      "destination": "/products/lithium-ion-battery-packaging/",
+      "statusCode": 301
+    },
+    {
+      "source": "/products/lithium-ion-cell-epp-trays/",
+      "destination": "/products/lithium-ion-battery-packaging/",
+      "statusCode": 301
+    },
+    {
+      "source": "/products/insulated-food-delivery-boxes",
+      "destination": "/products/stackable-delivery-boxes/",
+      "statusCode": 301
+    },
+    {
+      "source": "/products/insulated-food-delivery-boxes/",
+      "destination": "/products/stackable-delivery-boxes/",
+      "statusCode": 301
     }
   ]
 }

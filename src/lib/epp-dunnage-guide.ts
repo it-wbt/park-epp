@@ -37,7 +37,7 @@ export const eppDunnageApplications = [
     parts: 'Cylindrical cells, battery modules and related subassemblies.',
     journey: 'A cell tray keeps individual cells organised during controlled transfer between handling stations. Larger fitted inserts can locate a module inside its outer transport pack, with clearance around connectors and terminals.',
     design: 'Specify cell pitch, orientation, removal access and electrical protection requirements. Choose and validate the grade and complete pack for the battery handling or shipping operation; pocket fit is one part of that specification.',
-    href: '/products/lithium-ion-cell-epp-trays/',
+    href: '/products/lithium-ion-battery-packaging/',
     link: 'View lithium-ion cell EPP trays',
   },
   {

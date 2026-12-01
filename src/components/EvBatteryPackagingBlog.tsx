@@ -42,7 +42,7 @@ export default function EvBatteryPackagingBlog() {
       <h2>How molded EPP supports lithium-ion battery packaging</h2>
       <h3>1. Cell trays for production and transit</h3>
       <p>Custom pockets can be designed around cylindrical, prismatic or pouch cells for production-line handling and movement between facilities. Pocket depth, spacing, tray footprint, lid design and terminal clearance depend on the cell drawing and handling process.</p>
-      <p><Link href="/products/lithium-ion-cell-epp-trays/">Explore Lithium-Ion Cell EPP Trays</Link> for custom tray layouts and cell-handling applications.</p>
+      <p><Link href="/products/lithium-ion-battery-packaging/">Explore Lithium-Ion Cell EPP Trays</Link> for custom tray layouts and cell-handling applications.</p>
 
       <h3>2. Module packaging and protective inserts</h3>
       <p>For heavier modules, molded EPP packaging can be developed around the module envelope, connector locations and support points. Review the inserts together with the outer container and stacking arrangement so the complete pack can be evaluated.</p>
@@ -79,7 +79,7 @@ export default function EvBatteryPackagingBlog() {
       <h2>Custom molded to your cell and module dimensions</h2>
       <p>Park Nonwoven develops molded EPP trays and packaging around cell or module geometry, handling needs and project requirements. Share a drawing, dimensions, payload, handling route and expected return plan to start a packaging discussion.</p>
       <div className={styles.links}>
-        <Link href="/products/lithium-ion-cell-epp-trays/">Lithium-Ion Cell EPP Trays</Link>
+        <Link href="/products/lithium-ion-battery-packaging/">Lithium-Ion Cell EPP Trays</Link>
         <Link href="/products/lithium-ion-battery-packaging/">Lithium-Ion Battery Packaging</Link>
         <Link href="/markets/logistics-handling/">Logistics &amp; Material Handling</Link>
         <Link href="/contact/">Contact PARK about your packaging brief</Link>

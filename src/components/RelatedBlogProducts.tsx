@@ -1,11 +1,12 @@
 import Link from 'next/link';
 import ResponsiveImage from './ResponsiveImage';
 import {activeProducts} from '../lib/catalog';
+import {canonicalProductSlug} from '../lib/canonical-routes';
 import {productVisual,productVisualAlt} from '../lib/content';
 import styles from './RelatedBlogProducts.module.css';
 
 export default function RelatedBlogProducts({slugs,imageAlts}:{slugs:string[],imageAlts?:Record<string,string>}) {
-  const products=slugs.flatMap(slug=>{const product=activeProducts.find(item=>item.slug===slug);return product?[product]:[];});
+  const products=[...new Set(slugs.map(canonicalProductSlug))].flatMap(slug=>{const product=activeProducts.find(item=>item.slug===slug);return product?[product]:[];});
   if(!products.length)return null;
   return <section className={styles.section} aria-labelledby="related-blog-products-heading">
     <p className={styles.eyebrow}>EXPLORE THE PRODUCTS</p>

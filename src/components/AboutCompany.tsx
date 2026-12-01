@@ -5,9 +5,11 @@ import {Icon} from './ui';
 import {Breadcrumb} from './shared';
 import {markets} from '../lib/catalog';
 import styles from './AboutCompany.module.css';
+import CompanyPageStructuredData from './CompanyPageStructuredData';
 
 export default function AboutCompany() {
   return <article className={styles.page}>
+    <CompanyPageStructuredData about/>
     <div className={styles.container}><Breadcrumb items={[{name:'About us'}]}/>
       <header className={styles.hero}>
         <p className={styles.eyebrow}>ABOUT PARK GROUP</p>

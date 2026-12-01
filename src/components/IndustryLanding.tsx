@@ -6,6 +6,8 @@ import {productVisual,productVisualAlt} from '../lib/content';
 import type {IndustryStory} from '../lib/industry-stories';
 import {Icon} from './ui';
 import styles from './IndustryLanding.module.css';
+import StructuredData from './StructuredData';
+import {faqSchema} from '../lib/faq-schema';
 
 const logisticsBuyerFaqs = [
  {question:'Why choose molded EPP trays over EPS (Thermocol) or corrugated boxes for industrial logistics?',answer:'Unlike single-use EPS or cardboard that crack or absorb moisture, EPP trays recover after repeated impacts and last 100+ returnable trips, lowering total packaging cost per shipment.'},
@@ -30,7 +32,7 @@ export default function IndustryLanding({story}:{story:IndustryStory}){
     <li><strong>Returnable EPP Trays &amp; KLT/Galia Inserts</strong> for automotive and precision parts.</li>
     <li><Link href="/products/stackable-delivery-boxes/">Stackable Delivery Boxes</Link> and foldable thermal delivery boxes for cold chain and catering.</li>
     <li>Sensitive electronics and <Link href="/products/hard-disks-packaging/">Hard Disks Packaging</Link> trays with anti-static and shock-absorbing design options.</li>
-    <li><Link href="/products/lithium-ion-cell-epp-trays/">Lithium-Ion Cell EPP Trays</Link> and battery module transit trays.</li>
+    <li><Link href="/products/lithium-ion-battery-packaging/">Lithium-Ion Cell EPP Trays</Link> and battery module transit trays.</li>
     <li><strong>Reusable EPP Pallets, Crates &amp; Corner Protectors</strong> for returnable handling systems.</li>
    </ul></section>
    <section className={`${styles.section} ${styles.logisticsSection}`} aria-labelledby="logistics-capabilities-title"><p className={styles.eyebrow}>SPECIFY THE PACK</p><h2 id="logistics-capabilities-title">Technical Capabilities &amp; Packaging Benefits</h2><div className={styles.logisticsTableWrap} role="region" aria-label="EPP logistics packaging specifications" tabIndex={0}><table className={styles.logisticsTable}><tbody>
@@ -42,7 +44,7 @@ export default function IndustryLanding({story}:{story:IndustryStory}){
    </tbody></table></div><p className={styles.logisticsRelatedGuides}>For material and cost comparisons, see the <Link href="/materials/epp-grade-selection/">EPP Grade Selection Guide</Link> and <Link href="/resources/epp-vs-eps-durability-cost-reusability/">EPP vs EPS Cost &amp; Reusability</Link>.</p></section>
    <section className={`${styles.section} ${styles.logisticsSection}`} aria-labelledby="logistics-delivery-title"><h2 id="logistics-delivery-title">Plan your returnable delivery system</h2><p>Explore <Link href="/products/stackable-delivery-boxes/">reusable stackable EPP delivery boxes</Link> for catering and food logistics, compare <Link href="/resources/epp-vs-eps-durability-cost-reusability/">EPP vs EPS durability, cost and reusability</Link>, or <Link href="/contact/">send PARK your packaging brief</Link> to discuss your route and payload.</p></section>
    <section className={`${styles.section} ${styles.logisticsFaqs}`} aria-labelledby="logistics-faq-title"><p className={styles.eyebrow}>BUYER FAQs</p><h2 id="logistics-faq-title">Industrial EPP Logistics Packaging FAQs</h2>{logisticsBuyerFaqs.map(({question,answer})=><details key={question}><summary>{question}<span aria-hidden="true">+</span></summary><p>{answer}</p></details>)}</section>
-   <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({'@context':'https://schema.org','@type':'FAQPage',mainEntity:logisticsBuyerFaqs.map(({question,answer})=>({'@type':'Question',name:question,acceptedAnswer:{'@type':'Answer',text:answer}}))}).replace(/</g,'\\u003c')}}/>
+   <StructuredData data={faqSchema(logisticsBuyerFaqs)}/>
   </>}
   <section className={`${styles.section} ${styles.next}`}><h2>Discuss your EPP requirements.</h2><p>Share your application, dimensions and expected quantity. Our team will help with product selection and custom components.</p><div><Link href="/#contact">Request a quotation<Icon kind="arrow"/></Link><Link href="/products/">Explore all products<Icon kind="arrow"/></Link></div></section>
  </article>;

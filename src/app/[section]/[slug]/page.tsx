@@ -1,3 +1,5 @@
+import {canonicalHref} from '../../../lib/canonical-routes';
+import {servicePageSchema} from '../../../lib/service-page-schema';
 import {productVisual} from '../../../lib/content';
 import type {Metadata} from 'next';
 import Link from 'next/link';
@@ -81,7 +83,8 @@ export async function generateMetadata({params}:{params:Promise<{section:string,
  const seo=seoOverrides[`${section}/${slug}`];
  if(seo){if(seo.title)title=seo.title;description=seo.description;}
  const archived=(section==='markets'&&!markets.some(m=>m.slug===slug))||(section==='products'&&!activeProducts.some(p=>p.slug===slug));
- return {title,description,...(archived?{robots:{index:false,follow:true}}:{}),alternates:{canonical:`/${section}/${slug}/`},openGraph:{title,description,...(section==='products'?{images:[{url:productVisual(products.find(p=>p.slug===slug)!),alt:title}]}:{}),...(section==='markets'&&industryStories[slug]?{images:[{url:industryStories[slug].heroImage,width:1440,height:960,alt:industryStories[slug].heroAlt}]}:{}),...(section==='resources'&&slug==='epp-vs-eps-durability-cost-reusability'?{images:[{url:'/images/epp-vs-eps-packaging.webp',width:1672,height:941,alt:'Molded EPP dunnage and EPS protective packaging'}]}:{}),url:`/${section}/${slug}/`,type:section==='resources'?'article':'website'}};
+ const canonicalPath=canonicalHref(`/${section}/${slug}/`);
+ return {title,description,...(archived?{robots:{index:false,follow:true}}:{}),alternates:{canonical:canonicalPath},openGraph:{title,description,...(section==='products'?{images:[{url:productVisual(products.find(p=>p.slug===slug)!),alt:title}]}:{}),...(section==='markets'&&industryStories[slug]?{images:[{url:industryStories[slug].heroImage,width:1440,height:960,alt:industryStories[slug].heroAlt}]}:{}),...(section==='resources'&&slug==='epp-vs-eps-durability-cost-reusability'?{images:[{url:'/images/epp-vs-eps-packaging.webp',width:1672,height:941,alt:'Molded EPP dunnage and EPS protective packaging'}]}:{}),url:canonicalPath,type:section==='resources'?'article':'website'}};
 }
 export default async function Detail({params}:{params:Promise<{section:string,slug:string}>}){
  const {section,slug}=await params;
@@ -89,23 +92,14 @@ export default async function Detail({params}:{params:Promise<{section:string,sl
  if(!row)notFound();
  const name='title' in row?row.title:row.name;
  const productForSchema=section==='products'?products.find(item=>item.slug===slug):undefined;
+ const pageUrl=`${origin.replace(/\/$/,'')}${canonicalHref(`/${section}/${slug}/`)}`;
  const breadcrumbSchema={'@type':'BreadcrumbList',itemListElement:[
   {'@type':'ListItem',position:1,name:'Home',item:origin},
   {'@type':'ListItem',position:2,name:section,item:`${origin}/${section}/`},
-  {'@type':'ListItem',position:3,name,item:`${origin}/${section}/${slug}/`},
+  {'@type':'ListItem',position:3,name,item:pageUrl},
  ]};
- const serviceSchema=productForSchema?{
-  '@type':'Service',
-  '@id':`${origin}/products/${productForSchema.slug}/#service`,
-  name:productForSchema.name,
-  description:productForSchema.summary,
-  serviceType:productForSchema.name,
-  provider:{'@type':'Organization',name:'PARK Nonwoven'},
-  areaServed:'Worldwide',
-  url:`${origin}/products/${productForSchema.slug}/`,
- }:undefined;
- const schema=serviceSchema
-  ?{'@context':'https://schema.org','@graph':[{'@type':'WebPage','@id':`${origin}/${section}/${slug}/#webpage`,url:`${origin}/${section}/${slug}/`,name,about:{'@id':serviceSchema['@id']},publisher:{'@id':`${origin}/#organization`}},serviceSchema,breadcrumbSchema]}
+ const schema=productForSchema||(section==='markets'&&slug==='logistics-handling')
+  ?servicePageSchema({name:productForSchema?.name||name,description:productForSchema?.summary||industryStories[slug].intro,url:pageUrl,breadcrumb:breadcrumbSchema})
   :{'@context':'https://schema.org',...breadcrumbSchema};
  const crumbs=[{name:section.charAt(0).toUpperCase()+section.slice(1),href:`/${section}/`},{name}];
  if(section==='products'){
@@ -114,7 +108,7 @@ export default async function Detail({params}:{params:Promise<{section:string,sl
   return <><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema)}}/><div className="container"><Breadcrumb items={crumbs}/></div><EppProductDetail product={product}/></>;
  }
  if(section==='markets'&&industryStories[slug]){return <><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema)}}/><div className="container"><Breadcrumb items={crumbs}/></div><IndustryDetail story={industryStories[slug]}/></>;}
- if(section==='markets'){const m=[...allMarkets,...marketPages].find(x=>x.slug===slug)!;const guide=additionalMarketGuides[m.slug as keyof typeof additionalMarketGuides]||marketGuides[m.slug];return <><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema)}}/><div className="container"><Breadcrumb items={crumbs}/></div><PageHero eyebrow={`MARKET ${m.number} / ${m.name.toUpperCase()}`} title={`Possibilities for ${m.name.toLowerCase()}.`} text={m.intro} image={marketImagePath(m.slug)}/><section className="section detail-body"><div><p className="eyebrow">BUILT AROUND THE APPLICATION</p><h2>Understand the need.<br/>Then shape the answer.</h2><p>{guide.overview}</p><h3>Application areas</h3><ul>{guide.applications.map(a=><li key={a}>{a}</li>)}</ul><p>{m.need}</p><p>Bring dimensions, operating conditions, assembly constraints and the expected service life into your brief. Compare candidate designs using representative samples and agreed acceptance criteria.</p></div><aside className="aside-box"><h3>Ask the right questions.</h3><p>What must the component protect, support or insulate? How will it be installed, transported and recovered?</p><Link href="/contact/">Create your project brief →</Link></aside></section><section className="section tight-top"><div className="focus-grid">{guide.priorities.map(([h,t])=><div key={h}><h3>{h}</h3><p>{t}</p></div>)}</div></section><section className="section tight-top"><div className="section-heading"><h2>Explore product families.</h2><span>{m.products.length} application starting points</span></div><div className="product-grid">{products.filter(p=>marketProductSlugs(m.slug).includes(p.marketSlug)&&(m.slug!=='revegetation-drainage'||isDrainageProduct(p.name))).map(p=><ProductCard key={p.slug} product={p}/>)}</div></section><CTA/></>;}
+ if(section==='markets'){const m=[...allMarkets,...marketPages].find(x=>x.slug===slug)!;const guide=additionalMarketGuides[m.slug as keyof typeof additionalMarketGuides]||marketGuides[m.slug];return <><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema)}}/><div className="container"><Breadcrumb items={crumbs}/></div><PageHero eyebrow={`MARKET ${m.number} / ${m.name.toUpperCase()}`} title={`Possibilities for ${m.name.toLowerCase()}.`} text={m.intro} image={marketImagePath(m.slug)}/><section className="section detail-body"><div><p className="eyebrow">BUILT AROUND THE APPLICATION</p><h2>Understand the need.<br/>Then shape the answer.</h2><p>{guide.overview}</p><h3>Application areas</h3><ul>{guide.applications.map(a=><li key={a}>{a}</li>)}</ul><p>{m.need}</p><p>Bring dimensions, operating conditions, assembly constraints and the expected service life into your brief. Compare candidate designs using representative samples and agreed acceptance criteria.</p></div><aside className="aside-box"><h3>Ask the right questions.</h3><p>What must the component protect, support or insulate? How will it be installed, transported and recovered?</p><Link href="/contact/">Create your project brief →</Link></aside></section><section className="section tight-top"><div className="focus-grid">{guide.priorities.map(([h,t])=><div key={h}><h3>{h}</h3><p>{t}</p></div>)}</div></section><section className="section tight-top"><div className="section-heading"><h2>Explore product families.</h2><span>{m.products.length} application starting points</span></div><div className="product-grid">{activeProducts.filter(p=>marketProductSlugs(m.slug).includes(p.marketSlug)&&(m.slug!=='revegetation-drainage'||isDrainageProduct(p.name))).map(p=><ProductCard key={p.slug} product={p}/>)}</div></section><CTA/></>;}
  if(section==='resources'&&slug==='design-for-reuse'){const article=articles.find(item=>item.slug===slug)!;return <><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema)}}/><div className="container"><Breadcrumb items={crumbs}/></div><ResourceArticleHero category={article.category} title={article.title} intro={article.intro} readMinutes={'readMinutes' in article?article.readMinutes:3} image={article.heroImage} imageAlt={article.heroAlt}/><ReuseGuide/><CTA/></>;}
  if(section==='resources'&&slug==='epp-grade-selection'){const article=articles.find(item=>item.slug===slug)!;return <><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema)}}/><div className="container"><Breadcrumb items={[{name:'Resources',href:'/resources/'},{name:'Buying guide'}]}/></div><ResourceBlogHeader category={article.category} title={article.title} intro={article.intro} readMinutes={'readMinutes' in article?article.readMinutes:3}/><ResourceBlogLayout sections={eppGradeSelectionGuideSections} takeaways={eppGradeSelectionTakeaways}><EppGradeSelectionGuide consider={article.sections[0][1]}/></ResourceBlogLayout><CTA/></>;}
  if(section==='resources'&&slug==='epp-vs-eps-durability-cost-reusability'){const article=articles.find(item=>item.slug===slug)!;return <><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema)}}/><div className="container"><Breadcrumb items={[{name:'Resources',href:'/resources/'},{name:'Buying guide'}]}/></div><ResourceBlogHeader category={article.category} title={article.title} intro={eppVsEpsBlogIntro} readMinutes={'readMinutes' in article?article.readMinutes:3}/><ResourceBlogLayout sections={eppVsEpsGuideSections} takeaways={eppVsEpsTakeaways}><EppVsEpsBlog/></ResourceBlogLayout><CTA/></>;}

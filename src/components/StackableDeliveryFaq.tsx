@@ -1,4 +1,6 @@
 import Link from 'next/link';
+import StructuredData from './StructuredData';
+import {faqSchema} from '../lib/faq-schema';
 import styles from './StackableDeliveryFaq.module.css';
 
 const faqs = [
@@ -7,10 +9,10 @@ const faqs = [
   ['Can PARK discuss custom dimensions and OEM tooling?', 'Contact PARK at /contact/ with your container dimensions, loaded weight, stacking requirements, quantity and route conditions to discuss custom dimensions and OEM tooling. Design feasibility, tooling requirements and commercial terms are confirmed for the specific project.'],
 ] as const;
 export default function StackableDeliveryFaq() {
-  const schema = {'@context':'https://schema.org','@type':'FAQPage',mainEntity:faqs.map(([question,answer])=>({'@type':'Question',name:question,acceptedAnswer:{'@type':'Answer',text:answer}}))};
+  const schema = faqSchema(faqs.map(([question,answer])=>({question,answer})));
   return <section className={styles.section} aria-labelledby="stackable-faq-heading"><h2 id="stackable-faq-heading">Stackable EPP delivery boxes: buyer FAQs</h2>
     {faqs.map(([question,answer])=><details key={question}><summary>{question}</summary><p>{answer}</p></details>)}
     <Link href="/contact/">Discuss custom dimensions and OEM tooling &rarr;</Link>
-    <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema).replace(/</g,'\\u003c')}}/>
+    <StructuredData data={schema}/>
   </section>;
 }

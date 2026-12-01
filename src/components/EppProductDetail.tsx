@@ -1,8 +1,9 @@
 import QualityCertifications from './QualityCertifications';
 import StackableDeliveryFaq from './StackableDeliveryFaq';
+import BatteryPackagingFaq from './BatteryPackagingFaq';
 import ResponsiveImage from './ResponsiveImage';
 import Link from 'next/link';
-import {marketSourceSlugs,products,publicMarketFor} from '../lib/catalog';
+import {marketSourceSlugs,activeProducts,publicMarketFor} from '../lib/catalog';
 import {productVisual,productVisualAlt,productCopy,type Product} from '../lib/content';
 import salesCopy from '../lib/product-sales-copy.json';
 import {Icon} from './ui';
@@ -38,7 +39,7 @@ const productHeadings:Record<string,string>={
 export default function EppProductDetail({product}:{product:Product}) {
  const marketSlug=publicMarketFor(product.marketSlug)?.slug || product.marketSlug;
  const copy=salesCopy[product.slug as keyof typeof salesCopy];
- const related=products.filter(item=>marketSourceSlugs(marketSlug).includes(item.marketSlug)&&item.slug!==product.slug).slice(0,3);
+ const related=activeProducts.filter(item=>marketSourceSlugs(marketSlug).includes(item.marketSlug)&&item.slug!==product.slug).slice(0,3);
  const heading=productHeadings[product.slug]||product.name;
  return <article className={styles.page}>
   <section className={styles.hero} aria-labelledby="product-title">
@@ -64,6 +65,7 @@ export default function EppProductDetail({product}:{product:Product}) {
   </section>
   {['lithium-ion-battery-packaging','stackable-delivery-boxes','heat-pump-covers','solar-cells-packaging'].includes(product.slug)&&<QualityCertifications/>}
   {product.slug==='stackable-delivery-boxes'&&<StackableDeliveryFaq/>}
+  {product.slug==='lithium-ion-battery-packaging'&&<BatteryPackagingFaq/>}
   <section id="enquire" className={styles.enquiry} aria-labelledby="product-enquiry-heading">
    <div><p className={styles.eyebrow}>LET’S TALK</p><h2 id="product-enquiry-heading">Get your quote.</h2><p>Share your quantity and size requirements.</p></div>
    <ProductQuoteForm product={product.name}/>

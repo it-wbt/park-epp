@@ -3,6 +3,7 @@ import {useState} from 'react';
 import {useEnquirySubmission} from './useEnquirySubmission';
 import {ArrowUpRight, UserRound, Mail, Send, MessageSquareText} from './ContactIcons';
 import styles from './HomeContact.module.css';
+import {companyIdentity} from '../lib/company';
 
 /** PARK Filtration's contact layout, with the EPP application content. */
 export default function HomeContact({standalone=false}:{standalone?:boolean}) {
@@ -16,6 +17,7 @@ export default function HomeContact({standalone=false}:{standalone?:boolean}) {
         <div className={styles.eyebrow}>EPP PRODUCT ENQUIRIES</div>
         <Heading id="home-contact-heading">Discuss Your<br/>EPP Requirements.</Heading>
         <p>Share your application, specifications and required quantity. Our team will assist with product selection, custom components and quotations.</p>
+        {standalone&&<p className={styles.companyIdentity}>{companyIdentity}</p>}
         <p className={styles.services}>Product selection <span aria-hidden="true">/</span> Custom components <span aria-hidden="true">/</span> Material specifications</p>
         <a className={styles.email} href="mailto:sales@parknonwoven.com">
           <span className={styles.emailIcon}><Mail size={18} aria-hidden="true"/></span>

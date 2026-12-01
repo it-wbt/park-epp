@@ -4,12 +4,16 @@ import ResourceBlogHeader from '../../../../components/ResourceBlogHeader';
 import ResourceBlogLayout from '../../../../components/ResourceBlogLayout';
 import LithiumIonBatteryPackagingBlog,{lithiumBatteryFaqs,lithiumBatteryGuideSections,lithiumBatteryTakeaways} from '../../../../components/LithiumIonBatteryPackagingBlog';
 import {origin,blogArticles} from '../../../../lib/catalog';
+import StructuredData from '../../../../components/StructuredData';
+import {faqSchema as buildFaqSchema} from '../../../../lib/faq-schema';
+import {organizationId} from '../../../../lib/company';
 
 const canonical='/resources/blog/lithium-ion-battery-packaging-epp-trays/';
 const siteOrigin=origin.replace(/\/$/,'');
-const article=blogArticles[0];
+const article=blogArticles.find(item=>item.slug==='lithium-ion-battery-packaging-epp-trays')!;
 const title=article.title;
-const description='Complete guide to lithium-ion battery packaging requirements. Learn where molded EPP trays fit in shipment protection and what to verify for transport under UN rules.';
+const headline='Lithium-Ion Battery Packaging: How to Package Cells & Modules Safely with Molded EPP Trays';
+const description='Specify EPP lithium-ion battery packaging: compare molded pulp, select cell-tray density, validate vibration and request custom trays for EV cells and modules.';
 
 export const metadata:Metadata={
   title:{absolute:title},
@@ -18,7 +22,15 @@ export const metadata:Metadata={
   openGraph:{title,description,url:canonical,type:'article',images:[{url:'/images/lithium-ion-battery-returnable-epp-packaging.webp',alt:'Molded EPP dunnage trays for lithium-ion battery handling'}]},
 };
 
-const faqSchema={'@context':'https://schema.org','@type':'FAQPage',mainEntity:lithiumBatteryFaqs.map(({question,answer})=>({'@type':'Question',name:question,acceptedAnswer:{'@type':'Answer',text:answer}}))};
+const faqSchema=buildFaqSchema(lithiumBatteryFaqs,`${siteOrigin}${canonical}#faq`);
+const articleSchema={
+  '@context':'https://schema.org','@type':'Article','@id':`${siteOrigin}${canonical}#article`,
+  headline,description,
+  mainEntityOfPage:{'@type':'WebPage','@id':`${siteOrigin}${canonical}`},
+  author:{'@id':organizationId},publisher:{'@id':organizationId},
+  image:[`${siteOrigin}${article.heroImage}`],dateModified:'2026-12-01',
+  about:[{'@type':'Thing',name:'Expanded polypropylene (EPP) battery trays'},{'@type':'Thing',name:'Lithium-ion battery packaging'}],
+};
 const breadcrumbSchema={'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:[
   {'@type':'ListItem',position:1,name:'Home',item:siteOrigin},
   {'@type':'ListItem',position:2,name:'Resources',item:`${siteOrigin}/resources/`},
@@ -27,10 +39,11 @@ const breadcrumbSchema={'@context':'https://schema.org','@type':'BreadcrumbList'
 
 export default function LithiumBatteryPackagingArticle(){
   return <>
-    <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(faqSchema)}}/>
-    <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(breadcrumbSchema)}}/>
+    <StructuredData data={articleSchema}/>
+    <StructuredData data={faqSchema}/>
+    <StructuredData data={breadcrumbSchema}/>
     <div className="container"><Breadcrumb items={[{name:'Resources',href:'/resources/'},{name:'Buying guide'}]}/></div>
-    <ResourceBlogHeader category={article.category} title="Lithium-Ion Battery Packaging: How to Package Cells & Modules Safely with Molded EPP Trays" intro={article.bodyIntro} readMinutes={article.readMinutes}/>
+    <ResourceBlogHeader category={article.category} title={headline} intro={article.bodyIntro} readMinutes={article.readMinutes}/>
     <ResourceBlogLayout sections={lithiumBatteryGuideSections} takeaways={lithiumBatteryTakeaways}>
       <LithiumIonBatteryPackagingBlog/>
     </ResourceBlogLayout>
