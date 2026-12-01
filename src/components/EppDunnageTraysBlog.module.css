@@ -21,7 +21,6 @@
 .specTable th{width:30%;min-width:130px}
 .comparisonTable{min-width:940px}
 .comparisonTable th,.comparisonTable td{width:20%}
-.section .formula{padding:20px;background:#f2f7f5;border-left:3px solid #007b81;border-radius:0 8px 8px 0}
 .checklist{margin:20px 0;padding-left:24px}
 .checklist li{padding:0 0 6px 8px;color:#174d57}
 .checklist li::marker{font-weight:700}

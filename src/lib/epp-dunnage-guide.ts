@@ -4,7 +4,7 @@ export const eppDunnageArticle = {
   title: 'Custom EPP Dunnage Trays & Returnable Industrial Packaging in India',
   category: 'Industrial returnable packaging',
   intro: 'Specify custom EPP trays and dunnage boxes around your parts, stacking loads and return route. Compare EPP, PU, corrugated and EPS before preparing a packaging brief.',
-  bodyIntro: 'Custom EPP dunnage trays hold components in dedicated pockets through factory handling, transport and return journeys. Specify pocket geometry, select density around the standard 30–60 g/L returnable dunnage range, and compare moulded EPP with PU foam, corrugated board and EPS on cost per completed trip. Send PARK Nonwoven your CAD drawings, payload, pallet or tote footprint and cleaning conditions to request a custom quotation for your OEM or Tier-1 supply loop in India.',
+  bodyIntro: 'Custom EPP dunnage trays hold components in dedicated pockets through factory handling, transport and return journeys. Specify pocket geometry, select density around the standard 30–60 g/L returnable dunnage range, and compare moulded EPP with PU foam, corrugated board and EPS for protection, cleaning and repeated handling. Send PARK Nonwoven your CAD drawings, payload, pallet or tote footprint and cleaning conditions to request a custom quotation for your OEM or Tier-1 supply loop in India.',
   readMinutes: 6,
   heroImage: '/images/products/branded/reusable-industrial-containers.webp',
   heroAlt: 'PARK Nonwoven EPP returnable industrial container with separate component compartments',
@@ -24,7 +24,7 @@ export const eppDunnageSections = [
 export const eppDunnageTakeaways = [
   'Specify the part, tray, outer container and return process together.',
   'Choose density alongside pocket geometry and stacking loads; density alone is not a load rating.',
-  'Compare total cost per completed trip, including cleaning, empty returns and packaging losses.',
+  'Plan cleaning, inspection and empty returns so trays are ready for the next delivery.',
   'Submit CAD & Route Specs to Quote: Share 3D part drawings, payload weight, pallet/tote footprint and wash cycles to define custom tray pockets.',
 ] as const;
 
@@ -42,7 +42,7 @@ export const eppDunnageComparison = [
   ['Moisture and oil resistance', 'Closed-cell EPP resists moisture and oils; check the actual chemical exposure.', 'Open-cell packaging grades can retain liquids; closed-cell and specialist grades differ.', 'Untreated board absorbs moisture and oil, affecting strength and cleanliness.', 'Resists water absorption, but resistance to oils and solvents needs checking.'],
   ['Dust-free handling / cleanliness', 'Moulded pockets avoid cut-foam edges; inspect for wear and set a cleanliness limit.', 'Cut or worn foam may shed particles; assess the supplied grade and finish.', 'Cut edges and abrasion can release paper fibres.', 'Damaged surfaces can release loose beads or fragments.'],
   ['Weight', 'Lightweight foam; finished mass depends on density and geometry.', 'Often lightweight; density and required support volume determine pack mass.', 'Lightweight, with extra board needed for some stacking arrangements.', 'Very lightweight; suitability still depends on protection and reuse requirements.'],
-  ['Multi-trip ROI', 'Engineered for 100+ supply-chain trips; spread tooling and packaging costs across completed trips, including cleaning, losses and returns.', 'Reusable insert option when the grade and assembly meet the required cycle life.', 'One-way or limited-reuse option; account for replacement frequency.', 'One-way cushioning option; assess replacement needs before specifying repeat use.'],
+  ['Repeat-use suitability', 'Engineered for 100+ supply-chain trips; validate the tray for its handling and cleaning cycle.', 'Reusable insert option when the grade and assembly meet the required cycle life.', 'One-way or limited-reuse option; inspect for moisture damage and crushed sections.', 'One-way cushioning option; assess the condition before specifying repeat use.'],
 ] as const;
 
 export const eppDunnageChecklist = [
@@ -58,6 +58,6 @@ export const eppDunnageChecklist = [
 export const eppDunnageFaqs = [
   {question: 'What is dunnage in packaging?', answer: 'Dunnage is the protective support, divider or insert that locates and separates a product inside its transport pack. Custom EPP dunnage trays use shaped pockets to support components through handling and return journeys. The tray must work with the outer container, pallet and handling process.'},
   {question: 'How many trips can EPP dunnage trays complete?', answer: 'PARK specifies EPP returnable dunnage engineered for 100+ supply-chain trips. Actual service life depends on the part, tray geometry, loads, route, cleaning and handling. Validate the complete pack and define inspection and retirement criteria; the trip figure is not an unconditional life guarantee.'},
-  {question: 'Is EPP better than PU foam for returnable packaging?', answer: 'Choose moulded EPP for washable, structured dunnage trays in a controlled return loop: its closed-cell structure supports moisture resistance and repeated handling. Flexible PU remains an option for conforming cushioning or fitted case inserts, with performance determined by its formulation. Confirm the choice using payload protection, cleanliness, cycle-life testing and cost per completed trip.'},
+  {question: 'Is EPP better than PU foam for returnable packaging?', answer: 'Choose moulded EPP for washable, structured dunnage trays in a controlled return loop: its closed-cell structure supports moisture resistance and repeated handling. Flexible PU remains an option for conforming cushioning or fitted case inserts, with performance determined by its formulation. Confirm the choice using payload protection, cleanliness and cycle-life testing.'},
   {question: 'What does PARK need to quote custom EPP dunnage boxes?', answer: 'Send part drawings or dimensions, individual and total payload weight, parts per pack, stacking requirements, pallet or tote dimensions, cleaning conditions, route details and expected quantity. PARK can then discuss the packaging format, grade and design requirements. Tooling, commercial terms and delivery timing need project-specific confirmation.'},
 ] as const;
