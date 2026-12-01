@@ -28,7 +28,7 @@ type Section=keyof typeof tables;
 const seoOverrides:Record<string,{title?:string;description:string}>={
  'resources/ev-battery-packaging-epp-foam':{description:'Custom molded EPP trays for lithium-ion battery cells and modules. Explore cell handling, transit packaging, grade selection and returnable formats with PARK.'},
  'resources/epp-vs-eps-durability-cost-reusability':{title:'EPP Foam vs EPS Foam: Cost, Durability & Reuse',description:'Compare EPP foam vs EPS foam for packaging, impact response, cost per shipment and reuse. See when EPP may suit returnable dunnage and trays.'},
- 'markets/logistics-handling':{title:'EPP Dunnage & Custom Trays for Logistics | PARK',description:'Custom molded EPP trays, returnable dunnage boxes, and protective packaging for industrial logistics in India. Engineered for 100+ reuse cycles, VDA KLT/Galia inserts, and safe transit.'},
+ 'markets/logistics-handling':{title:'EPP Dunnage & Custom Trays for Logistics | PARK',description:'Returnable EPP trays, dunnage, and protective packaging for industrial logistics and material handling by PARK Nonwoven. Engineered for multi-trip durability and lower transit damage.'},
  'markets/mobility':{title:'Automotive EPP Components India',description:'Custom molded EPP automotive components & EV battery inserts for global OEMs. Bumper cores, seat cushions, trunk boxes & returnable dunnage. Fast tooling & PPAP support.'},
  'markets/hvac':{title:'EPP HVAC Insulation Components',description:'Explore EPP HVAC insulation components, moulded air ducts and fitted housings for thermal management and practical equipment integration.'},
  'markets/sports-leisure':{title:'Lightweight EPP Toys & Sports Products',description:'Multi-impact molded EPP helmet liners, sports protective gear, yoga rollers & lightweight consumer components. Custom density (20–200 g/L) & color molding. Get a B2B quote.'},
@@ -40,7 +40,7 @@ const seoOverrides:Record<string,{title?:string;description:string}>={
  'products/custom-cushioning-foams':{title:'Custom EPP Protective Packaging & Inserts | PARK',description:'Explore custom EPP protective packaging, cushioning and moulded inserts for industrial components. Discuss part fit, handling and packaging requirements with PARK.'},
  'products/reusable-industrial-containers':{title:'Reusable EPP Dunnage & Transport Containers | PARK',description:'Custom EPP dunnage and reusable industrial transport containers for component storage, handling and return routes. Discuss dimensions and volumes with PARK.'},
  'products/battery-protective-inserts':{title:'EPP Battery Protection Inserts | PARK',description:'Fitted EPP battery inserts for module positioning and cushioning during handling. Specify battery dimensions, terminals, connectors and transport requirements.'},
- 'products/stackable-delivery-boxes':{title:'Reusable EPP Takeaway Boxes for Meal Delivery',description:'Explore insulated, reusable EPP takeaway boxes for meal delivery and catering routes. Discuss pack size, stacking and route requirements with PARK.'},
+ 'products/stackable-delivery-boxes':{title:'Reusable EPP Takeaway Boxes for Meal Delivery',description:'Reusable stackable EPP delivery boxes and takeaway containers by PARK Nonwoven \u2014 lightweight, insulated, and impact-resistant solutions built for cloud kitchens, catering, and food logistics.'},
  'products/lithium-ion-battery-packaging':{title:'EPP Lithium-Ion Battery Packaging for Modules',description:'Custom EPP packaging for lithium-ion battery modules, shaped around module dimensions, connector clearance and handling requirements. Discuss your project brief with PARK.'},
  'products/moulded-air-ducts':{title:'EPP Moulded Air Ducts for HVAC Equipment | PARK',description:'Explore custom EPP moulded air ducts and HVAC components designed around airflow paths, insulation, connections and equipment assembly.'},
  'products/custom-hvac-components':{title:'Custom EPP HVAC Components & Insulation | PARK',description:'Custom EPP HVAC components, moulded housings and insulation parts developed around airflow, thermal interfaces, equipment fit and service access.'},
@@ -105,7 +105,7 @@ export default async function Detail({params}:{params:Promise<{section:string,sl
   url:`${origin}/products/${productForSchema.slug}/`,
  }:undefined;
  const schema=serviceSchema
-  ?{'@context':'https://schema.org','@graph':[serviceSchema,breadcrumbSchema]}
+  ?{'@context':'https://schema.org','@graph':[{'@type':'WebPage','@id':`${origin}/${section}/${slug}/#webpage`,url:`${origin}/${section}/${slug}/`,name,about:{'@id':serviceSchema['@id']},publisher:{'@id':`${origin}/#organization`}},serviceSchema,breadcrumbSchema]}
   :{'@context':'https://schema.org',...breadcrumbSchema};
  const crumbs=[{name:section.charAt(0).toUpperCase()+section.slice(1),href:`/${section}/`},{name}];
  if(section==='products'){

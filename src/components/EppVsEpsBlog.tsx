@@ -1,3 +1,4 @@
+import RelatedBlogProducts from './RelatedBlogProducts';
 import Link from 'next/link';
 import styles from './EppVsEpsBlog.module.css';
 
@@ -149,11 +150,11 @@ export default function EppVsEpsBlog() {
         <p>Send PARK your product dimensions, payload, handling route, expected quantity and reuse plan. The team can help shape the next steps for an EPP packaging brief.</p>
       </div>
       <div className={styles.links}>
-        <Link href="/products/reusable-industrial-containers/">Explore reusable EPP containers</Link>
-        <Link href="/markets/logistics-handling/">Explore logistics and material handling</Link>
+        <Link href="/markets/logistics-handling/">EPP returnable packaging for logistics</Link>
         <Link href="/materials/epp-grade-selection/">Choose an EPP grade</Link>
         <Link href="/contact/">Send PARK your packaging brief</Link>
       </div>
     </aside>
+    <RelatedBlogProducts slugs={['stackable-delivery-boxes','reusable-industrial-containers','custom-cushioning-foams']}/>
   </article>;
 }

@@ -1,3 +1,5 @@
+import CertificationLogo from './CertificationLogo';
+import {certificationMarks,iatfMark} from '../lib/certification-marks';
 import ResponsiveImage from './ResponsiveImage';
 import Link from 'next/link';
 import styles from './Footer.module.css';
@@ -29,9 +31,7 @@ export default function Footer() {
           </Link>
           <p>EPP components · Protective packaging.<br/>Engineered polymer solutions.</p>
           <div className={styles.credentials}>
-            <Link href="/certifications/#other-plant-certificates" aria-label="View IATF 16949 plant certificates"><ResponsiveImage src="/certificates/marks/iatf-mark.jpg" alt="" width={88} height={64} loading="lazy"/><span>IATF 16949</span></Link>
-            <Link href="/certifications/#karnal-certificates" aria-label="View ISO 9001, ISO 14001 and ISO 45001 certificates for the Begampur plant"><ResponsiveImage src="/certificates/marks/kvqa-mark.png" alt="" width={88} height={64} loading="lazy"/><span>ISO 9001 &middot; 14001 &middot; 45001</span></Link>
-            <Link href="/certifications/#karnal-certificates" aria-label="View ZED Gold certificate for the Begampur plant"><ResponsiveImage src="/certificates/marks/zed-gold-mark.png" alt="" width={88} height={64} loading="lazy"/><span>ZED Gold</span></Link>
+            {[...certificationMarks,iatfMark].map(mark=><Link key={mark.label} href={mark.href} aria-label={`View ${mark.label} certificate and its scope`}><CertificationLogo mark={mark} className={mark.label.startsWith('ISO')?styles.isoMark:undefined}/><span>{mark.label}</span></Link>) }
           </div>
         </div>
         <div className={styles.explore}>

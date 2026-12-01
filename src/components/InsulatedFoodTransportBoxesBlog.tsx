@@ -1,3 +1,4 @@
+import RelatedBlogProducts from './RelatedBlogProducts';
 import Link from 'next/link';
 import styles from './InsulatedFoodTransportBoxesBlog.module.css';
 
@@ -127,8 +128,9 @@ export default function InsulatedFoodTransportBoxesBlog(){
         <li>Stacking, empty storage, washing and inspection needs</li>
         <li>Any food-contact, hygiene or customer validation criteria</li>
       </ul>
-      <p>See <Link href="/markets/logistics-handling/">Logistics &amp; Material Handling</Link> for more packaging applications, or read <Link href="/resources/epp-vs-eps-durability-cost-reusability/">EPP vs EPS: Cost &amp; Reusability</Link> for a returnable-packaging comparison.</p>
+      <p>Explore <Link href="/markets/logistics-handling/">EPP returnable packaging for logistics</Link> for more packaging applications, or read <Link href="/resources/epp-vs-eps-durability-cost-reusability/">EPP vs EPS: Cost &amp; Reusability</Link> for a returnable-packaging comparison.</p>
       <div><Link href="/contact/">Share your box dimensions or application requirements for a custom quote</Link></div>
     </section>
+    <RelatedBlogProducts slugs={['stackable-delivery-boxes','insulated-food-transport-boxes','catering-transport-boxes']}/>
   </article>;
 }

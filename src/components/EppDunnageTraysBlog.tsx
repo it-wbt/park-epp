@@ -1,0 +1,74 @@
+import Link from 'next/link';
+import ResponsiveImage from './ResponsiveImage';
+import RelatedBlogProducts from './RelatedBlogProducts';
+import {eppDunnageArticle,eppDunnageSpecs,eppDunnageComparison,eppDunnageChecklist,eppDunnageFaqs} from '../lib/epp-dunnage-guide';
+import styles from './EppDunnageTraysBlog.module.css';
+
+export default function EppDunnageTraysBlog() {
+  return <article className={styles.article}>
+    <section id="what-is-dunnage" className={styles.section}>
+      <span className={styles.index}>01 / UNDERSTAND THE SYSTEM</span>
+      <h2>What is dunnage in packaging—and why choose EPP trays?</h2>
+      <p><strong>Dunnage is the support, separator or insert that holds a product in position inside a transport pack.</strong> It controls movement and keeps neighbouring components apart. A custom tray can provide dedicated pockets, supports and clearance around vulnerable surfaces.</p>
+      <p>An EPP tray is the shaped carrier; an EPP dunnage box combines a carrying format with component separation. Either may form part of a larger system with an outer tote, lid, rack or pallet. Specify how these pieces work together.</p>
+      <h3>From intra-plant handling to Tier-1 delivery loops</h3>
+      <p>Consider a tray carrying machined parts from a supplier to an OEM assembly line. It is loaded, stacked, transported, unpacked, inspected and returned empty. Within a plant, the same idea can connect machining, inspection and assembly stations. These are example workflows, not PARK customer case studies.</p>
+      <p>For OEMs evaluating a shift from disposable packing, the attraction is consistent part location over repeated journeys. A fitted pocket can reduce loose packing steps and make missing parts easier to spot. Whether it improves damage rates or productivity must be checked on the actual line.</p>
+      <p>EPP returnable packaging works best when the empty pack has a planned route back. If collection is unreliable, a durable tray can still be lost before its purchase cost is recovered. Explore <Link href="/markets/logistics-handling/">EPP returnable packaging for logistics and material handling</Link> to identify a suitable application starting point.</p>
+      <figure className={styles.figure}><ResponsiveImage src={eppDunnageArticle.heroImage} alt={eppDunnageArticle.heroAlt} width={1536} height={1024} sizes="(max-width: 900px) 85vw, 620px" loading="lazy"/><figcaption>An EPP container format with compartments. Final pocket geometry and load support are specified around your components.</figcaption></figure>
+    </section>
+
+    <section id="epp-specifications" className={styles.section}>
+      <span className={styles.index}>02 / MATCH MATERIAL TO THE JOB</span>
+      <h2>Why choose EPP returnable packaging and EPP dunnage boxes?</h2>
+      <p>Closed-cell EPP combines lightweight construction with a resilient structure suited to repeated handling. For a returnable pack, useful features include moulded part separation, washability and resistance to moisture and oils. These benefits need to be designed into the complete pack.</p>
+      <div className={styles.tableWrap} role="region" aria-label="PARK EPP dunnage specifications" tabIndex={0}><table className={styles.specTable}><caption>PARK EPP specification range</caption><tbody>{eppDunnageSpecs.map(([name,value])=><tr key={name}><th scope="row">{name}</th><td>{value}</td></tr>)}</tbody></table></div>
+      <p><strong>Select density with geometry.</strong> The 30–60 g/L standard dunnage range is a starting point for discussion, not a stacking or payload rating. Pocket depth, wall sections, contact area and support locations also affect the result. Use the <Link href="/materials/epp-grade-selection/">EPP grade-selection guide</Link> when preparing the design brief.</p>
+      <p>The operating-temperature range does not establish how much load a tray can carry at every temperature, or approve a cleaning process. Check the chosen design under its real exposure conditions. Oil/chemical resistance also needs confirmation for the specific fluid, concentration and contact time.</p>
+      <p>EPP is 100% recyclable as a material; that does not mean every mixed or contaminated pack is collected and recycled. Keep components separable and arrange a practical recovery route. Treat the 100+ trip specification as an engineering target to validate, with regular inspection throughout service.</p>
+    </section>
+
+    <section id="material-comparison" className={styles.section}>
+      <span className={styles.index}>03 / COMPARE THE FINISHED PACK</span>
+      <h2>EPP vs PU foam vs corrugated and EPS packaging</h2>
+      <p>In an <strong>EPP vs PU foam</strong> comparison, first distinguish moulded EPP from the flexible PU grades commonly used as packaging inserts. PU is a broad material family; a rigid PU insulation system is not equivalent to an open-cell cushioning insert. Corrugated and EPS also serve different jobs, so compare them separately.</p>
+      <div className={styles.tableWrap} role="region" aria-label="EPP versus PU foam, corrugated and EPS comparison" tabIndex={0}><table className={styles.comparisonTable}><caption>Qualitative buying comparison; confirm the grade and complete pack by testing</caption><thead><tr><th scope="col">Buyer consideration</th><th scope="col">Moulded EPP</th><th scope="col">Packaging PU foam</th><th scope="col">Corrugated board</th><th scope="col">EPS / thermocol</th></tr></thead><tbody>{eppDunnageComparison.map(([name,...values])=><tr key={name}><th scope="row">{name}</th>{values.map((value,index)=><td key={index}>{value}</td>)}</tr>)}</tbody></table></div>
+      <p>No material name guarantees dust-free handling. For contamination-sensitive components, define an acceptable cleanliness level and inspect wear after the planned cleaning and handling cycles. EPP foam packaging also requires a specific grade and validation if an electrical or other specialist requirement applies.</p>
+      <h3>Compare cost per completed trip</h3>
+      <p>A cheaper insert is not automatically the cheaper packaging system. Compare equivalent payload protection and include the costs you will actually incur:</p>
+      <p className={styles.formula}><strong>Packaging cost per completed trip</strong><br/>(Tooling + packaging purchases + cleaning + empty returns + repairs and replacement costs) ÷ completed loaded trips</p>
+      <p>Keep damaged-part costs and repacking labour visible alongside this figure. Use your own loss rate and return-transport data; do not assume every tray achieves the target reuse count. A one-way route with no reliable recovery may favour a different format. The <Link href="/resources/epp-vs-eps-durability-cost-reusability/">EPP vs EPS durability and cost guide</Link> explains that decision in more detail.</p>
+    </section>
+
+    <section id="specify-custom-trays" className={styles.section}>
+      <span className={styles.index}>04 / BUILD A QUOTABLE BRIEF</span>
+      <h2>Returnable packaging in India: how to specify custom EPP dunnage trays</h2>
+      <p>For buyers comparing returnable packaging solutions in India, a shared specification makes supplier proposals easier to assess. Start with the component and its route, then decide whether you need a complete EPP box, a fitted tray or inserts for an existing container.</p>
+      <ol className={styles.checklist}>{eppDunnageChecklist.map(item=><li key={item.title}><h3>{item.title}</h3><p>{item.text}</p></li>)}</ol>
+      <div className={styles.prompt}><h3>Have the drawing but not the final packaging design?</h3><p>Send PARK the drawing, loaded weight and existing tote or pallet dimensions. Include the problem you need to solve: part movement, scuffing, unstable stacking, cleaning or excessive replacement packing.</p><Link href="/contact/">Discuss your custom EPP tray requirement <span aria-hidden="true">→</span></Link></div>
+    </section>
+
+    <section id="quality-certifications" className={styles.section}>
+      <span className={styles.index}>05 / CHECK THE DOCUMENTS</span>
+      <h2>Quality &amp; certifications</h2>
+      <p>PARK Group provides verified documents for <strong>P.A.R.K. Industries Pvt. Ltd., Begampur plant, Karnal</strong>: ISO 9001:2015, ISO 14001:2015, ISO 45001:2018 and MSME ZED Gold. Review the <Link href="/certifications/">certificates, entity details and scope</Link> as part of supplier qualification.</p>
+      <p>These documents apply to the named entity, site and activities stated in each certificate. They do not by themselves certify every EPP tray or establish product-specific load, cleanliness or transport performance. Confirm the relevant manufacturing and validation requirements for your project with PARK.</p>
+    </section>
+
+    <section id="buyer-faqs" className={`${styles.section} ${styles.faq}`}>
+      <span className={styles.index}>06 / BUYER FAQs</span>
+      <h2>EPP trays and returnable packaging: buyer questions</h2>
+      {eppDunnageFaqs.map(({question,answer})=><details key={question}><summary>{question}</summary><p>{answer}</p></details>)}
+    </section>
+
+    <RelatedBlogProducts slugs={['reusable-industrial-containers','custom-cushioning-foams','lithium-ion-cell-epp-trays']}/>
+
+    <section className={styles.enquiry} aria-labelledby="dunnage-enquiry-heading">
+      <span className={styles.index}>MOVE FROM COMPARISON TO A PACKAGING BRIEF</span>
+      <h2 id="dunnage-enquiry-heading">Find the right EPP format for your return loop</h2>
+      <p>Explore complete returnable containers, fitted protective inserts or cell-handling trays above. For a custom quotation, share your part drawing or dimensions, payload, parts per pack, stacking needs, cleaning conditions and expected quantity.</p>
+      <p>PARK can discuss the format and design requirements around your application. Pricing, tooling requirements and delivery timing are confirmed for the specific project.</p>
+      <Link href="/contact/">Request a custom EPP packaging quote <span aria-hidden="true">→</span></Link>
+    </section>
+  </article>;
+}
