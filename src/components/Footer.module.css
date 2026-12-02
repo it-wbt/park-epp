@@ -38,7 +38,7 @@
   line-height: 1.75;
 }
 
-.main h4 {
+.main .heading {
   margin: 0 0 16px;
   font: 500 12px/normal 'DM Sans', Arial, sans-serif;
   letter-spacing: normal;
@@ -64,7 +64,7 @@
 
 @media (min-width: 1024px) {
   .footer { font-size: 16px; }
-  .main p, .main h4, .main > div > a:not(.brand) { font-size: 14px; }
+  .main p, .main .heading, .main > div > a:not(.brand) { font-size: 14px; }
   .bottom { font-size: 12px; }
 }
 
@@ -98,9 +98,9 @@
  .main>div:first-child{grid-column:auto}
  .logo{width:240px;max-width:85%}
  .main p{font-size:12px;line-height:1.8;margin:16px 0 0}
- .main h4{font-size:13px;font-weight:600;margin-bottom:14px}
+ .main .heading{font-size:13px;font-weight:600;margin-bottom:14px}
  .explore{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px;row-gap:0}
- .explore h4{grid-column:1/-1}
+ .explore .heading{grid-column:1/-1}
  .main .explore>a:not(.brand){font-size:12px;line-height:1.5;padding:4px 0;margin-bottom:8px}
  .connect{border-top:1px solid #ffffff20;padding-top:22px}
  .location{font-size:12px;margin-bottom:10px}

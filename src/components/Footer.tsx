@@ -35,12 +35,12 @@ export default function Footer() {
           </div>
         </div>
         <div className={styles.explore}>
-          <h4>Explore</h4>
+          <h2 className={styles.heading}>Explore</h2>
           {exploreLinks.map(([label, href]) => <Link key={href} href={href}>{label}</Link>)}
           <a href="/brochures/park-group-brochure.pdf" target="_blank" rel="noopener noreferrer">PARK Group brochure (PDF)</a>
         </div>
         <div className={styles.connect}>
-          <h4>Connect with us</h4>
+          <h2 className={styles.heading}>Connect with us</h2>
           <address className={styles.location}>Panipat, India</address>
           <a href="mailto:sales@parknonwoven.com">sales@parknonwoven.com ↗</a>
           <Link href="/products/">Explore EPP products &#8599;</Link>

@@ -23,7 +23,7 @@ h2 { font-weight: 500; line-height: 1.22; }
 .cta h2 { font-size: 37px; }
 .product-grid { gap: 16px; row-gap: 24px; }
 .product-image { border: 1px solid var(--line); border-radius: 12px; background: radial-gradient(ellipse at 50% 35%, #fff, #f0f5f7); }
-.product-copy h3 { font-size: 19px; line-height: 1.4; font-weight: 650; letter-spacing: -.4px; }
+.product-copy :is(h2,h3) { font-size: 19px; line-height: 1.4; font-weight: 650; letter-spacing: -.4px; }
 .product-copy p { font-size: 16px; line-height: 1.75; }
 .product-card .card-bottom { font-size: 13px; }
 .filters { border-radius: 0; }
@@ -59,7 +59,7 @@ h2 { font-weight: 500; line-height: 1.22; }
   .article-body p, .article-body li { font-size: 14px; }
   .cta { padding: 28px 16px; }
   .cta h2 { font-size: 30px; }
-  .product-copy h3 { font-size: 15px; }
+  .product-copy :is(h2,h3) { font-size: 15px; }
   .product-copy p { font-size: 13px; }
   .product-card .card-bottom { font-size: 11px; }
   .filters label > span { font-size: 13px; }

@@ -8,6 +8,7 @@ import {companyIdentity} from '../lib/company';
 /** PARK Filtration's contact layout, with the EPP application content. */
 export default function HomeContact({standalone=false}:{standalone?:boolean}) {
   const Heading=standalone?'h1':'h2';
+  const FormHeading=standalone?'h2':'h3';
   const enquiry=useEnquirySubmission('New EPP application enquiry');
   const [message, setMessage] = useState('');
 
@@ -31,7 +32,7 @@ export default function HomeContact({standalone=false}:{standalone?:boolean}) {
         <div className={styles.cardHeading}>
           <div>
             <span className={styles.kicker}>REQUEST A QUOTATION</span>
-            <h3>Submit Your Enquiry.</h3>
+            <FormHeading className={styles.formHeading}>Submit Your Enquiry.</FormHeading>
             <p>Provide your requirements and contact details. Our team will respond to your enquiry.</p>
           </div>
           <span className={styles.headingIcon}><MessageSquareText size={23} strokeWidth={1.5} aria-hidden="true"/></span>
