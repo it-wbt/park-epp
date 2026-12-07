@@ -4,15 +4,16 @@ import {faqSchema} from '../lib/faq-schema';
 import styles from './StackableDeliveryFaq.module.css';
 
 const faqs = [
-  ['Why choose EPP stackable boxes over single-use EPS or thermocol for multi-trip delivery?', 'EPP is resilient under repeated handling and impacts, making it a useful option for returnable delivery systems. Compared with single-use EPS or thermocol, its reuse potential can reduce replacement packaging per trip when boxes are returned, cleaned and inspected. Actual service life and cost depend on the box design and delivery process.'],
-  ['Are stackable EPP boxes suitable for hot meals and chilled catering routes?', 'EPP insulation can help slow heat transfer for both hot meals and chilled catering. The complete pack must be validated for the required temperature range, payload, route duration, ambient conditions and opening frequency. Use suitable food containers and confirm food-contact and cleaning requirements for the intended use; no holding time is guaranteed without route testing.'],
-  ['Can PARK discuss custom dimensions and OEM tooling?', 'Contact PARK at /contact/ with your container dimensions, loaded weight, stacking requirements, quantity and route conditions to discuss custom dimensions and OEM tooling. Design feasibility, tooling requirements and commercial terms are confirmed for the specific project.'],
+  ['Are reusable EPP takeaway boxes suitable for hot and cold food transport?', 'PARK EPP has an operating temperature range of -40°C to +110°C. The complete container and packing method should be evaluated for the required hot or chilled route, payload and duration; this range alone does not promise a holding time.'],
+  ['How do reusable EPP boxes compare with single-use EPS?', 'PARK EPP is closed-cell, washable and suited to returnable container designs. The standard returnable dunnage range is engineered for 100+ trips. Compare the complete system, including collection, cleaning and inspection, with the intended single-use packaging.'],
+  ['Can PARK discuss custom delivery containers for a catering fleet?', 'Yes. Share the required container dimensions, payload, fleet route and reuse plan through the contact page to discuss a project-specific design.'],
 ] as const;
 export default function StackableDeliveryFaq() {
   const schema = faqSchema(faqs.map(([question,answer])=>({question,answer})));
-  return <section className={styles.section} aria-labelledby="stackable-faq-heading"><h2 id="stackable-faq-heading">Stackable EPP delivery boxes: buyer FAQs</h2>
+  return <section className={styles.section} aria-labelledby="stackable-faq-heading"><h2 id="stackable-faq-heading">Reusable EPP Takeaway Boxes &amp; Stackable Delivery Containers</h2>
     {faqs.map(([question,answer])=><details key={question}><summary>{question}</summary><p>{answer}</p></details>)}
-    <Link href="/contact/">Discuss custom dimensions and OEM tooling &rarr;</Link>
+    <p>Compare <Link href="/resources/epp-vs-eps-durability-cost-reusability/">EPP vs EPS durability and reuse</Link> and <Link href="/resources/blog/epp-vs-eps-insulated-food-delivery-boxes/">EPP vs EPS insulated food delivery boxes</Link>.</p>
+    <Link href="/contact/">Discuss a custom fleet order &rarr;</Link>
     <StructuredData data={schema}/>
   </section>;
 }

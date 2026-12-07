@@ -1,4 +1,6 @@
 import RelatedBlogProducts from './RelatedBlogProducts';
+import StructuredData from './StructuredData';
+import {faqSchema} from '../lib/faq-schema';
 import Link from 'next/link';
 import styles from './EppVsEpsBlog.module.css';
 
@@ -22,11 +24,17 @@ export const eppVsEpsTakeaways=[
   'Compare complete package designs and cost per successful shipment before choosing.',
 ];
 
+const eppVsEpsFaqs = [
+  {question:'For B2B packaging, what should buyers compare in EPP vs EPS?',answer:'EPP is a closed-cell material that can recover after impacts and is suited to returnable packaging designs. PARK EPP uses Resin Code 5 and is 100% recyclable. EPS is commonly considered for single-use protective packaging; compare the complete package and local recovery route.'},
+  {question:'Can EPP dunnage support 100+ trips compared with EPS?',answer:'PARK standard returnable dunnage is engineered for 100+ reusable trips. Actual service life depends on the finished design, handling, cleaning, inspection and return route; validate the package in its intended use.'},
+  {question:'For EPS EPP packaging, which material suits thermal use?',answer:'PARK EPP operating temperature is -40°C to +110°C. The complete package must still be assessed for its payload, insulation design, route duration and required temperature profile.'},
+];
+
 export default function EppVsEpsBlog() {
   return <article className={styles.article}>
     <section id="comparison" className={styles.comparison}>
       <span className={styles.sectionIndex}>01</span>
-      <h2>EPP vs EPS foam at a glance</h2>
+      <h2>EPP vs EPS: Quick Comparison Table for Industrial &amp; Food Packaging</h2>
       <div className={styles.tableWrap}>
         <table className={styles.comparisonTable}>
           <thead><tr><th scope="col">Decision point</th><th scope="col">EPP</th><th scope="col">EPS</th></tr></thead>
@@ -36,6 +44,7 @@ export default function EppVsEpsBlog() {
             <tr><th scope="row">Packaging fit</th><td>Returnable trays, dunnage and repeated handling routes</td><td>One-way protective inserts and packaging where a rigid fit matters</td></tr>
             <tr><th scope="row">Upfront cost</th><td>Compare the grade, part design, tooling and order quantity</td><td>May suit cost-led, single-trip packaging; confirm with a project quote</td></tr>
             <tr><th scope="row">Reuse</th><td>Worth evaluating when collection, inspection and return transport are practical</td><td>Reuse only when the part remains sound and still meets the protection requirement</td></tr>
+            <tr><th scope="row">PARK EPP returnable use</th><td>Standard returnable dunnage is engineered for 100+ trips; washable; Resin Code 5 and 100% recyclable</td><td>Compare the specific product and available recovery route</td></tr>
             <tr><th scope="row">Thermal packaging</th><td>Assess the complete pack against its required temperature profile</td><td>Assess the complete pack against its required temperature profile</td></tr>
           </tbody>
         </table>
@@ -133,14 +142,9 @@ export default function EppVsEpsBlog() {
       <span className={styles.sectionIndex}>09</span>
       <h2>Frequently asked questions</h2>
       <div className={styles.faqList}>
-        <details><summary>What is the main difference between EPP and EPS foam?</summary><p>EPP is commonly evaluated for repeated impact and returnable use. EPS is commonly evaluated for rigid, one-way protective packaging. The best fit depends on the part and its route.</p></details>
-        <details><summary>Is EPP more durable than EPS?</summary><p>EPP is often considered for repeated handling because it can recover after impacts. The life of a finished part still depends on its grade, geometry, loads and use conditions.</p></details>
-        <details><summary>Is EPP more expensive than EPS?</summary><p>Upfront prices depend on the grade, design, tooling, quantity and supplier. Compare total cost across successful shipments to understand the returnable option.</p></details>
-        <details><summary>Can EPS packaging be reused?</summary><p>Only when it remains undamaged and still meets the product-protection requirement. Inspect and test it before putting it back into service.</p></details>
-        <details><summary>Which foam should I consider for cold-chain packaging?</summary><p>Assess the complete package against the payload’s temperature limits and route duration. Material choice alone cannot confirm temperature performance.</p></details>
-        <details><summary>Can EPP and EPS both be recycled?</summary><p>Recovery depends on local collection and processing. Check what is accepted at the packaging’s destination, and keep recycling plans separate from a practical reuse loop.</p></details>
-        <details><summary>How can PARK help with EPP packaging?</summary><p>Share a drawing, sample, dimensions and handling route with PARK. The team can discuss an EPP moulded packaging concept, grade considerations and a plan for evaluating representative samples.</p></details>
+        {eppVsEpsFaqs.map(({question,answer})=><details key={question}><summary>{question}</summary><p>{answer}</p></details>)}
       </div>
+      <StructuredData data={faqSchema(eppVsEpsFaqs,'https://www.parknonwoven-epp.com/resources/epp-vs-eps-durability-cost-reusability/#faq')}/>
     </section>
 
     <aside className={styles.nextStep}>

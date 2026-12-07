@@ -13,7 +13,7 @@ const siteOrigin=origin.replace(/\/$/,'');
 const article=blogArticles.find(item=>item.slug==='lithium-ion-battery-packaging-epp-trays')!;
 const title=article.title;
 const headline='Lithium-Ion Battery Packaging: How to Package Cells & Modules Safely with Molded EPP Trays';
-const description='Specify EPP lithium-ion battery packaging: compare molded pulp, select cell-tray density, validate vibration and request custom trays for EV cells and modules.';
+const description='Custom EPP trays for lithium-ion battery cell & module packaging by PARK Nonwoven — lightweight shock absorption, thermal protection (-40°C to +110°C), and ISO 9001:2015 quality.';
 
 export const metadata:Metadata={
   title:{absolute:title},

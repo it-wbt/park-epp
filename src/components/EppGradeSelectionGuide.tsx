@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import technicalGuides from '../lib/technical-guides.json';
 import {eppSelectionChecklist} from '../lib/epp-education';
-import {eppDensityTiers,eppGradeSelectionContent,eppGradeSelectionFaqs} from '../lib/epp-grade-selection';
+import {eppGradeSelectionContent,eppGradeSelectionFaqs} from '../lib/epp-grade-selection';
 import {faqSchema} from '../lib/faq-schema';
 import StructuredData from './StructuredData';
 import {Icon} from './ui';
@@ -54,20 +54,22 @@ export default function EppGradeSelectionGuide({consider}:{consider:string}) {
      <h2 id="grade-evidence-heading">Ask for data that matches the brief.</h2>
      <p>Current material data and representative parts help turn a grade discussion into a practical selection decision.</p>
     </div>
+    <h3>Verified EPP Grade &amp; Property Overview</h3>
     <div className={styles.tableScroll} role="region" aria-labelledby="grade-density-caption" tabIndex={0}>
      <table className={styles.densityTable}>
-      <caption id="grade-density-caption">EPP density tiers: applications to evaluate and evidence to request</caption>
-      <thead><tr><th scope="col">Moulded EPP density</th><th scope="col">Compressive strength (kPa)</th><th scope="col">Primary B2B applications to evaluate</th><th scope="col">Key standards: grade-specific evidence</th></tr></thead>
-      <tbody>{eppDensityTiers.map(tier => <tr key={tier.density}>
-       <th scope="row">{tier.density}</th>
-       <td>Confirm the grade datasheet: kPa at stated strain, temperature and test method.</td>
-       <td>{tier.application}</td>
-       <td>{tier.standards}</td>
-      </tr>)}</tbody>
+      <caption id="grade-density-caption">Published PARK EPP material and returnable dunnage properties</caption>
+      <thead><tr><th scope="col">Property</th><th scope="col">Verified PARK specification</th></tr></thead>
+      <tbody>
+       <tr><th scope="row">Density options</th><td>20–200 g/L</td></tr>
+       <tr><th scope="row">Standard returnable dunnage</th><td>30–60 g/L</td></tr>
+       <tr><th scope="row">Operating temperature</th><td>-40°C to +110°C</td></tr>
+       <tr><th scope="row">Recycling</th><td>Resin Code 5; 100% recyclable</td></tr>
+       <tr><th scope="row">Returnable use</th><td>Engineered for 100+ trips</td></tr>
+      </tbody>
      </table>
     </div>
-    <p className={styles.tableNote}>These tiers are starting points for a technical discussion. Density does not establish a compression rating or flame classification. Confirm the selected grade, moulded geometry and applicable test evidence before approval.</p>
-    <p className={styles.applicationLinks}>For <Link href="/products/lithium-ion-battery-packaging/">custom EPP lithium-ion battery packaging</Link>, compare pocket support, terminal clearance and loaded vibration response. For <Link href="/products/stackable-delivery-boxes/">reusable stackable EPP delivery boxes</Link>, assess insulation, lid fit, stacking load and cleaning conditions together.</p>
+    <p className={styles.tableNote}>Use these published ranges as a starting point. Confirm suitability of the selected grade and finished component against the application requirements.</p>
+    <p className={styles.applicationLinks}>Explore <Link href="/markets/logistics-handling/">EPP returnable packaging for logistics</Link>, <Link href="/products/lithium-ion-battery-packaging/">EPP lithium-ion battery packaging</Link>, PARK <Link href="/certifications/">certifications</Link>, or <Link href="/contact/">contact PARK</Link> about your application.</p>
     <div className={styles.evidenceGrid}>
      <dl>{technicalGuide.facts.map(fact => <div key={fact.label}><dt>{fact.label}</dt><dd>{fact.value}</dd></div>)}</dl>
      <aside className={styles.note} data-reveal>
@@ -98,7 +100,7 @@ export default function EppGradeSelectionGuide({consider}:{consider:string}) {
   <section className={styles.faqs} id="grade-faqs" aria-labelledby="grade-faqs-heading">
    <span className={styles.sectionIndex}>04</span>
    <p className={styles.eyebrow}>ENGINEERING QUESTIONS</p>
-   <h2 id="grade-faqs-heading">EPP density, flame-retardant grades and ESD options</h2>
+   <h2 id="grade-faqs-heading">EPP density, temperature and reuse FAQs</h2>
    {eppGradeSelectionFaqs.map(({question,answer}) => <details key={question}>
     <summary>{question}</summary>
     <p>{answer}</p>
@@ -106,6 +108,6 @@ export default function EppGradeSelectionGuide({consider}:{consider:string}) {
   </section>
   <StructuredData data={faqSchema(eppGradeSelectionFaqs,'https://www.parknonwoven-epp.com/materials/epp-grade-selection/#faqs')}/>
 
-  <div className={styles.more}><Link href="/resources/"><Icon kind="arrow"/>All resources</Link><Link href="/materials/expanded-polypropylene/">Understand EPP material <Icon kind="arrow"/></Link><Link href="/products/">Browse EPP products <Icon kind="arrow"/></Link><Link href="/markets/">Explore industries <Icon kind="arrow"/></Link></div>
+  <div className={styles.more}><Link href="/resources/"><Icon kind="arrow"/>All resources</Link><Link href="/materials/expanded-polypropylene/">Understand EPP material <Icon kind="arrow"/></Link><Link href="/products/stackable-delivery-boxes/">Explore stackable delivery boxes <Icon kind="arrow"/></Link><Link href="/products/">Browse EPP products <Icon kind="arrow"/></Link><Link href="/markets/">Explore industries <Icon kind="arrow"/></Link></div>
  </article>;
 }

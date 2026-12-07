@@ -5,6 +5,7 @@
 .benefits{display:flex;flex-wrap:wrap;gap:12px 22px;list-style:none;padding:0;margin:20px 0 25px}.benefits li{display:flex;align-items:center;gap:7px;font-size:12px;color:#294c60}.benefits svg{width:16px;height:16px;color:#007ab9}
 .actions{display:flex;flex-wrap:wrap;align-items:center;gap:24px}.primary,.secondary{display:inline-flex;align-items:center;justify-content:space-between;gap:25px;font-size:13px;font-weight:600;min-height:46px}.primary{background:#007ab9;color:#fff;padding:13px 20px;border-radius:4px}.primary:hover{background:#005c90}.secondary{color:#006596}.secondary:hover{color:#103b50}.actions svg{width:18px;height:18px}
 .image{width:100%;height:260px;object-fit:cover;border-radius:10px;max-width:460px;justify-self:end}
+.related{display:flex;flex-wrap:wrap;gap:8px 15px;margin-top:18px}.related a{color:#08639b;font-size:11px;line-height:1.6;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:900px){.section{gap:30px}.benefits{flex-direction:column;gap:9px}.image{height:250px}}
 /* Mobile: a bold editorial layout using the existing product photograph. */
 @media(max-width:640px){
@@ -21,6 +22,7 @@
  .benefits li:before{content:'';width:4px;height:4px;background:#82dcf5;border-radius:50%;flex-shrink:0}
  .benefits svg{display:none}
  .actions{order:6;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:10px;margin-top:4px}
+ .related{order:7;gap:7px 12px;margin-top:0}.related a{color:#b9ced8;font-size:10px}
  .primary,.secondary{justify-content:space-between;gap:9px;min-height:46px;padding:12px 14px;border-radius:26px;font-size:11px;font-weight:650;line-height:1.5}
  .primary{background:#8de2f5;color:#092432;border:1px solid #8de2f5}
  .primary:hover{background:#b1effc}

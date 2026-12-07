@@ -39,6 +39,7 @@
 .enquiry>div a{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:44px;padding:11px 16px;border:1px solid #007b81;border-radius:4px;background:#007b81;color:#fff;font-size:12px;font-weight:650;text-decoration:none}
 .enquiry>div a+a{background:#fff;color:#00747c}
 .enquiry>div a:hover{background:#075e65;color:#fff}
+.articleCta{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:center;margin:36px 0;padding:25px;border:1px solid #d5e6df;border-radius:12px;background:#edf6f2}.articleCta>div>p{margin:0 0 8px;color:#1e726b;font-size:9px;font-weight:700;letter-spacing:1px}.articleCta h2{margin:0!important;font-size:22px!important}.articleCta nav{display:grid;grid-template-columns:1fr 1fr;gap:8px}.articleCta nav a{display:flex;align-items:center;min-height:42px;padding:10px 12px;border:1px solid #d5e6df;border-radius:5px;background:#fff;color:#174d57;font-size:12px;font-weight:600;text-decoration:none}.articleCta nav a:hover{background:#f5faf8}
 @media(max-width:760px){
   .section{margin-top:34px}
   .section h2,.question h2{font-size:25px;letter-spacing:-.5px}
@@ -55,4 +56,5 @@
   .enquiry h2{font-size:26px}
   .enquiry>div{display:grid}
   .enquiry>div a{width:100%}
+  .articleCta{grid-template-columns:1fr;padding:21px 18px}.articleCta nav{grid-template-columns:1fr}
 }

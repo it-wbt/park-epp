@@ -16,6 +16,12 @@ function SectionHeading({id}:{id:typeof batteryBlogSections[number]['id']}) {
   return <><span className={styles.sectionIndex}>{String(index+1).padStart(2,'0')}</span><h2>{section.question}</h2><p className={styles.answer}>{section.answer}</p></>;
 }
 function CheckMark(){return <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10 4 4 8-8" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>;}
+function BatteryPackagingCta({position}:{position:'mid-article'|'end-of-article'}) {
+  return <aside className={styles.articleCta} aria-label="Explore PARK lithium-ion battery packaging">
+    <div><p>{position==='mid-article'?'EPP BATTERY PACKAGING':'READY TO DISCUSS YOUR BATTERY TRAY?'}</p><h2>{position==='mid-article'?'Explore molded EPP battery packaging':'Take your battery packaging brief to PARK'}</h2></div>
+    <nav aria-label="Battery packaging next steps"><Link href="/products/lithium-ion-battery-packaging/">EPP battery packaging</Link><Link href="/products/lithium-ion-cell-epp-trays/">Lithium-ion cell EPP trays</Link><Link href="/certifications/">Quality certifications</Link><Link href="/contact/">Contact PARK</Link></nav>
+  </aside>;
+}
 
 export default function LithiumIonBatteryPackagingBlog() {
   return <article className={styles.article}>
@@ -41,6 +47,8 @@ export default function LithiumIonBatteryPackagingBlog() {
       </tbody></table></div>
       <p>For <Link href="/products/lithium-ion-battery-packaging/">custom EPP lithium-ion battery trays</Link>, send the drawing and loading arrangement rather than selecting a density from the cell shape alone. Pocket geometry and the outer pack are part of the same engineering decision.</p>
     </section>
+
+    <BatteryPackagingCta position="mid-article"/>
 
     <section className={styles.section} id="regulations">
       <SectionHeading id="regulations"/>
@@ -110,5 +118,6 @@ export default function LithiumIonBatteryPackagingBlog() {
       <p>When shortlisting an <Link href="/products/lithium-ion-battery-packaging/">EV battery dunnage manufacturer in India</Link>, start with this engineering brief. PARK can review the application and discuss the design, tooling requirements and project-specific quotation.</p>
       <div><Link href="/contact/">Request a custom battery-packaging quote</Link></div>
     </section>
+    <BatteryPackagingCta position="end-of-article"/>
   </article>;
 }
