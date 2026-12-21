@@ -35,8 +35,6 @@ export default function EppTakeawayBoxesBlog() {
         <li><strong>Temperature drift.</strong> Test the longest route and the last stop. Lid openings, packing and ambient conditions affect both materials.</li>
         <li><strong>Recurring purchases.</strong> Compare the replacement spend per trip with the cost of collecting, washing and inspecting reusable boxes.</li>
       </ul>
-      <p><strong>Reusable EPP cost per trip</strong> = (box purchase + collection + washing + inspection + replacement) ÷ completed delivery trips.</p>
-      <p><strong>Single-use EPS cost per trip</strong> = (box purchases + disposal) ÷ completed delivery trips. Use the same period, route and load for both totals.</p>
     </section>
 
     <section id="custom-moulded-epp" className={styles.section}>
