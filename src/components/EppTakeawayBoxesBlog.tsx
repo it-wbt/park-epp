@@ -2,10 +2,10 @@ import Link from 'next/link';
 import ResponsiveImage from './ResponsiveImage';
 import {eppTakeawayArticle, eppTakeawayComparison, eppTakeawayFaqs} from '../lib/epp-takeaway-boxes-guide';
 import styles from './InsulatedFoodTransportBoxesBlog.module.css';
-import photoStyles from './EppTakeawayBoxesBlog.module.css';
+import blogStyles from './EppTakeawayBoxesBlog.module.css';
 
 function TakeawayBoxPhoto({src,alt,width,height,caption,loading='lazy'}:{src:string;alt:string;width:number;height:number;caption?:string;loading?:'eager'|'lazy'}) {
-  return <figure className={photoStyles.figure}>
+  return <figure className={blogStyles.figure}>
     <ResponsiveImage src={src} alt={alt} width={width} height={height} sizes="(max-width: 400px) 180px, (max-width: 667px) 45vw, 300px" loading={loading}/>
     {caption && <figcaption>{caption}</figcaption>}
   </figure>;
@@ -42,12 +42,42 @@ export default function EppTakeawayBoxesBlog() {
     <section id="custom-moulded-epp" className={styles.section}>
       <span className={styles.sectionIndex}>03</span>
       <h2>How PARK Nonwoven Solves These Problems With Custom-Moulded EPP</h2>
-      <ol>
-        <li><strong>Fit the stack to the route.</strong> Share the tray footprint, loaded weight, trolley dimensions and how staff lift the boxes. Review a loaded sample for grip access, lid fit and stack stability.</li>
-        <li><strong>Choose a density around the handling task.</strong> PARK’s custom moulding range is 20–200 g/L. Work through <Link href="/materials/epp-grade-selection/">EPP density and grade selection</Link> with the box geometry, load and expected handling in view.</li>
-        <li><strong>Plan the return loop.</strong> PARK uses 100+ closed-loop trips as an engineering target for industrial returnable EPP packaging (dunnage). Establish the takeaway box’s service life on your own route, using its geometry, handling and washing routine.</li>
-        <li><strong>Test the packed box.</strong> PARK lists a material operating range of -40°C to +110°C. Validate the lid, load, packing method and route together against your temperature and hygiene requirements.</li>
-        <li><strong>Arrange recovery.</strong> Mono-material EPP is 100% recyclable as Resin Code 5. Confirm who will collect retired boxes and which condition they must be in.</li>
+      <ol className={blogStyles.processSteps} role="list">
+        <li>
+          <span className={blogStyles.stepNumber} aria-hidden="true">01</span>
+          <div>
+            <h3>Fit the stack to the route.</h3>
+            <p>Share the tray footprint, loaded weight, trolley dimensions and how staff lift the boxes. Review a loaded sample for grip access, lid fit and stack stability.</p>
+          </div>
+        </li>
+        <li>
+          <span className={blogStyles.stepNumber} aria-hidden="true">02</span>
+          <div>
+            <h3>Choose a density around the handling task.</h3>
+            <p>PARK’s custom moulding range is 20–200 g/L. Work through <Link href="/materials/epp-grade-selection/">EPP density and grade selection</Link> with the box geometry, load and expected handling in view.</p>
+          </div>
+        </li>
+        <li>
+          <span className={blogStyles.stepNumber} aria-hidden="true">03</span>
+          <div>
+            <h3>Plan the return loop.</h3>
+            <p>PARK uses 100+ closed-loop trips as an engineering target for industrial returnable EPP packaging (dunnage). Establish the takeaway box’s service life on your own route, using its geometry, handling and washing routine.</p>
+          </div>
+        </li>
+        <li>
+          <span className={blogStyles.stepNumber} aria-hidden="true">04</span>
+          <div>
+            <h3>Test the packed box.</h3>
+            <p>PARK lists a material operating range of -40°C to +110°C. Validate the lid, load, packing method and route together against your temperature and hygiene requirements.</p>
+          </div>
+        </li>
+        <li>
+          <span className={blogStyles.stepNumber} aria-hidden="true">05</span>
+          <div>
+            <h3>Arrange recovery.</h3>
+            <p>Mono-material EPP is 100% recyclable as Resin Code 5. Confirm who will collect retired boxes and which condition they must be in.</p>
+          </div>
+        </li>
       </ol>
     </section>
 

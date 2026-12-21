@@ -19,3 +19,39 @@
   font-size: 12px;
   line-height: 1.7;
 }
+
+.processSteps {
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid #dce8e7;
+}
+
+.processSteps > li {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(12px, 2vw, 24px);
+  padding: 16px 0;
+  border-top: 1px solid #dce8e7;
+}
+
+.stepNumber {
+  flex: 0 0 2ch;
+  color: #08777c;
+  font-size: 14px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+  margin-top: 2px;
+}
+
+.processSteps li h3 {
+  margin: 0 0 4px;
+  font-size: 17px;
+  line-height: 1.4;
+}
+
+.processSteps li p {
+  margin: 0;
+  line-height: 1.7;
+}
