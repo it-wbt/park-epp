@@ -140,16 +140,36 @@ export default function EngineeringSeoAppendix({page}:{page:string}){
   const entry=content[page];
   if(!entry)return null;
   return <section className="section" aria-label="Engineering and quality information">
-    <article className="editorial">
-      <h2>Key Engineering &amp; Performance Advantages</h2>
-      <p>{entry.engineering}</p>
-      <p>{entry.designNote}</p>
-      <ul>{entry.bullets.map(item=><li key={item}>{item}</li>)}</ul>
-      <h2>Quality Standards &amp; Manufacturing Scale</h2>
-      <p>{certificationSentence}</p>
-      <h2>Frequently Asked Questions</h2>
-      {entry.faqs.map(({question,answer})=><section key={question}><h3>{question}</h3><p>{answer}</p></section>)}
-    </article>
+    <section className="detail-body">
+      <div>
+        <p className="eyebrow">APPLICATION ENGINEERING</p>
+        <h2>Key Engineering &amp; Performance Advantages</h2>
+        <p>{entry.engineering}</p>
+        <p>{entry.designNote}</p>
+      </div>
+      <aside className="aside-box">
+        <h3>Material reference</h3>
+        <ul>{entry.bullets.map(item=><li key={item}>{item}</li>)}</ul>
+      </aside>
+    </section>
+    <section className="section tight-top">
+      <div className="section-heading">
+        <div>
+          <p className="eyebrow">QUALITY &amp; SCALE</p>
+          <h2>Quality Standards &amp; Manufacturing Scale</h2>
+        </div>
+        <p>{certificationSentence}</p>
+      </div>
+    </section>
+    <section className="section tight-top faq" aria-labelledby="engineering-faq-heading">
+      <div className="section-heading">
+        <div>
+          <p className="eyebrow">BUYER FAQs</p>
+          <h2 id="engineering-faq-heading">Frequently Asked Questions</h2>
+        </div>
+      </div>
+      {entry.faqs.map(({question,answer})=><details key={question}><summary>{question}<span aria-hidden="true">+</span></summary><p>{answer}</p></details>)}
+    </section>
     <StructuredData data={faqSchema(entry.faqs)}/>
   </section>;
 }
