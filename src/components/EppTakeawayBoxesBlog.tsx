@@ -41,7 +41,7 @@ export default function EppTakeawayBoxesBlog() {
 
     <section id="custom-moulded-epp" className={styles.section}>
       <span className={styles.sectionIndex}>03</span>
-      <h2>How Park Nonwoven Solves These Problems With Custom-Moulded EPP</h2>
+      <h2>How PARK Nonwoven Solves These Problems With Custom-Moulded EPP</h2>
       <ol>
         <li><strong>Fit the stack to the route.</strong> Share the tray footprint, loaded weight, trolley dimensions and how staff lift the boxes. Review a loaded sample for grip access, lid fit and stack stability.</li>
         <li><strong>Choose a density around the handling task.</strong> PARK’s custom moulding range is 20–200 g/L. Work through <Link href="/materials/epp-grade-selection/">EPP density and grade selection</Link> with the box geometry, load and expected handling in view.</li>
@@ -68,7 +68,7 @@ export default function EppTakeawayBoxesBlog() {
       <span className={styles.sectionIndex}>05</span>
       <h2>Where Reusable EPP Food &amp; Cold-Chain Boxes Fit Best</h2>
       <ul>
-        <li><strong>Bulk catering.</strong> Compare <Link href="/products/catering-transport-boxes/">catering transport boxes</Link> for sealed pans with <Link href="/products/stackable-delivery-boxes/">stackable insulated delivery boxes</Link> for packed meals. Match the box to unloading order and agree who collects the empties.</li>
+        <li><strong>Bulk catering.</strong> Compare <Link href="/products/catering-transport-boxes/">catering transport boxes</Link> for sealed pans with <Link href="/products/stackable-delivery-boxes/">stackable insulated delivery boxes</Link> for packed meals. Share your pan dimensions or Gastronorm (GN) size so PARK can check fit. Match the box to unloading order and agree who collects the empties.</li>
         <li><strong>Central kitchens and institutional meal routes.</strong> Consider <Link href="/products/foldable-insulated-boxes/">foldable insulated boxes</Link> when empty returns take up vehicle space. Check loaded stack height and the folded footprint.</li>
         <li><strong>Chilled supply chains.</strong> Compare <Link href="/products/reusable-industrial-coolers/">reusable industrial coolers</Link> for chilled loads and <Link href="/products/ice-cube-boxes/">ice cube boxes</Link> for ice. During route trials, check lid seal fit and drainage where applicable. If you use phase-change coolant plates, trial their size and placement with the actual load through the final stop.</li>
       </ul>
@@ -78,7 +78,7 @@ export default function EppTakeawayBoxesBlog() {
 
     <section id="choosing-park" className={`${styles.section} ${styles.enquiry}`}>
       <span className={styles.eyebrow}>06 / REQUEST A CUSTOM QUOTE</span>
-      <h2>Choosing Park Nonwoven as Your EPP Insulated Box Manufacturer in India</h2>
+      <h2>Choosing PARK Nonwoven as Your EPP Insulated Box Manufacturer in India</h2>
       <p>PARK Group was founded in 1997, is headquartered in Panipat and has 12+ manufacturing plants. Review the named sites and certificate scopes for its <Link href="/certifications/">ISO-certified manufacturing standards</Link>, including ISO 9001:2015, ISO 14001:2015 and ISO 45001:2018, alongside MSME ZED Gold.</p>
       <p>Review PARK’s <Link href="/expertise/">custom moulding and tooling expertise</Link>, then share your tray sizes, quantities, loads, delivery conditions and return process to discuss a design.</p>
       <div><Link href="/contact/">Request Custom B2B EPP Box Quote</Link></div>

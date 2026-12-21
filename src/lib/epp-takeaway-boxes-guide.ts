@@ -43,8 +43,8 @@ export const eppTakeawayFaqs: readonly FaqQuestion[] = [
     answer:'EPP boxes can be designed for hot meals or chilled loads. PARK’s closed-cell EPP has a material operating range of -40°C to +110°C. Test the fully packed box separately for each use to confirm that it maintains the temperature your route requires.',
   },
   {
-    question:'How can bulk buyers work with an EPP insulated box manufacturer in India?',
-    answer:'Use PARK’s contact page to share your tray dimensions, loaded weight, delivery and return routes, and required quantities. PARK custom moulds EPP across 20–200 g/L and can discuss geometry and grade around your application.',
+    question:'What should bulk buyers include in an EPP box quote request?',
+    answer:'Use PARK’s contact page or email sales@parknonwoven.com with your tray dimensions, loaded weight, delivery and return routes, and required quantities. PARK custom moulds EPP across 20–200 g/L and can discuss geometry and grade around your application.',
   },
 ];
 
