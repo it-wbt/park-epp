@@ -1,0 +1,21 @@
+.figure {
+  margin: 20px 0;
+  text-align: center;
+}
+
+.figure img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: clamp(120px, 30vw, 200px);
+  margin-inline: auto;
+  object-fit: contain;
+}
+
+.figure figcaption {
+  margin-top: 10px;
+  color: #607780;
+  font-size: 12px;
+  line-height: 1.7;
+}

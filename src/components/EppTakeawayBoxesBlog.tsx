@@ -2,11 +2,11 @@ import Link from 'next/link';
 import ResponsiveImage from './ResponsiveImage';
 import {eppTakeawayArticle, eppTakeawayComparison, eppTakeawayFaqs} from '../lib/epp-takeaway-boxes-guide';
 import styles from './InsulatedFoodTransportBoxesBlog.module.css';
-import photoStyles from './EppDunnageTraysBlog.module.css';
+import photoStyles from './EppTakeawayBoxesBlog.module.css';
 
 function TakeawayBoxPhoto({src,alt,width,height,caption,loading='lazy'}:{src:string;alt:string;width:number;height:number;caption?:string;loading?:'eager'|'lazy'}) {
   return <figure className={photoStyles.figure}>
-    <ResponsiveImage src={src} alt={alt} width={width} height={height} sizes="(max-width: 680px) calc(100vw - 32px), 620px" loading={loading}/>
+    <ResponsiveImage src={src} alt={alt} width={width} height={height} sizes="(max-width: 400px) 180px, (max-width: 667px) 45vw, 300px" loading={loading}/>
     {caption && <figcaption>{caption}</figcaption>}
   </figure>;
 }

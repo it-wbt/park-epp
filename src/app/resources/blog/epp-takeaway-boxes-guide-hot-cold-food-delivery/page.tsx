@@ -51,7 +51,7 @@ export default function EppTakeawayBoxesArticle() {
     <StructuredData data={breadcrumbSchema}/>
     <div className="container"><Breadcrumb items={[{name:'Resources',href:'/resources/'},{name:'Buying guide'}]}/></div>
     <ResourceBlogHeader category={article.category} title={article.title} intro={article.bodyIntro} readMinutes={article.readMinutes}/>
-    <ResourceBlogLayout sections={eppTakeawaySections} takeaways={eppTakeawayTakeaways} beforeTakeaways={<EppTakeawayBoxesHero/>} takeawaysHeading="Quick takeaway" compactSidebar>
+    <ResourceBlogLayout sections={eppTakeawaySections} takeaways={eppTakeawayTakeaways} beforeTakeaways={<EppTakeawayBoxesHero/>} takeawaysHeading="Quick takeaway">
       <EppTakeawayBoxesBlog/>
     </ResourceBlogLayout>
   </>;
