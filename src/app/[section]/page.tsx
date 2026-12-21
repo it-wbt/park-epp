@@ -17,11 +17,24 @@ export const dynamicParams=false;
 const descriptionOverrides:Record<string,string>={
  products:'Explore custom EPP trays, protective packaging, insulation and moulded components. Compare products by industry and discuss your requirements with PARK.',
  markets:'Explore EPP applications in logistics, automotive, HVAC, sports and leisure. Compare product families and discuss your requirements with PARK.',
- about:'Learn about PARK Nonwoven and PARK Group, founded in 1997, and our EPP components for protective packaging, insulation and industrial applications.',
- contact:'Contact PARK Nonwoven for EPP product selection, custom moulded components and packaging enquiries. Share your dimensions, application and quantity.',
+ about:'Learn about PARK Group, founded in 1997, and its EPP packaging, components and insulation for industrial buyers and cold chain suppliers.',
+ contact:'Contact PARK Nonwoven, an EPP insulated box supplier in India, for custom moulded components and packaging. Share dimensions, application and quantity.',
  privacy:'Read how PARK Nonwoven handles website enquiries, contact information and chatbot messages, including how your data is used to respond to requests.',
 };
-export async function generateMetadata({params}:{params:Promise<{section:string}>}):Promise<Metadata>{const {section}=await params;const v=intro[section];return {title:({products:'Custom EPP Products & Protective Packaging',markets:'EPP Applications & Industries',materials:'Expanded Polypropylene Materials & Grades',expertise:'EPP Moulding & Component Manufacturing',contact:'Contact PARK EPP',about:'About PARK Nonwoven'} as Record<string,string>)[section]||v?.[1]||'Explore',description:descriptionOverrides[section]||v?.[2],alternates:{canonical:`/${section}/`}};}
+const titleOverrides:Record<string,string>={
+ products:'Custom EPP Products & Protective Packaging',
+ markets:'EPP Applications & Industries',
+ materials:'Expanded Polypropylene Materials & Grades',
+ expertise:'EPP Moulding & Component Manufacturing',
+ contact:'EPP Insulated Box Supplier in India | Contact PARK',
+ about:'About PARK Nonwoven | EPP Packaging Manufacturing',
+};
+export async function generateMetadata({params}:{params:Promise<{section:string}>}):Promise<Metadata>{
+ const {section}=await params;
+ const v=intro[section];
+ const title=titleOverrides[section]||v?.[1]||'Explore';
+ return {title:section==='about'||section==='contact'?{absolute:title}:title,description:descriptionOverrides[section]||v?.[2],alternates:{canonical:`/${section}/`}};
+}
 export default async function Section({params}:{params:Promise<{section:string}>}){const {section}=await params;const info=intro[section];if(!info)notFound();if(section==='about')return <AboutCompany/>;if(section==='expertise')return <Technology/>;if(section==='contact')return <HomeContact standalone/>;return <><div className="container"><Breadcrumb items={[{name:section.charAt(0).toUpperCase()+section.slice(1)}]}/></div><PageHero eyebrow={info[0]} title={info[1]} text={info[2]} image={section==='expertise'?'technical':undefined}/><section className="section index-content">
  {section==='products'&&<><p><a href="/brochures/park-group-brochure.pdf" target="_blank" rel="noopener noreferrer" className="text-link">View PARK Group brochure (PDF) <Icon kind="arrow"/></a></p><Catalogue/></>}
  {section==='markets'&&<IndustryIndex/>}

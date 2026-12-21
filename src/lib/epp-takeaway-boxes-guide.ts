@@ -6,7 +6,7 @@ export const eppTakeawayArticle = {
   title: 'EPP Takeaway Boxes & Reusable Insulated Transport Containers: A Complete B2B Guide',
   category: 'Insulated food transport',
   intro: 'Plan reusable EPP takeaway boxes around your trays, delivery routes, cleaning process and return trips. Compare EPP with single-use thermocol before requesting a quote.',
-  bodyIntro: 'EPP takeaway boxes are lightweight insulated carriers for moving packed meals and chilled goods in bulk. This guide shows fleet buyers what to check before replacing disposable thermocol boxes, from stacking loaded containers to bringing empty ones back for the next run.',
+  bodyIntro: 'An EPP takeaway box is a lightweight thermal box for food delivery, used to move packed meals and chilled goods in bulk. This guide shows fleet buyers what to check before replacing disposable thermocol boxes, from stacking loaded EPP delivery boxes to bringing empty ones back for the next run.',
   readMinutes: 6,
   heroImage: '/images/products/branded/stackable-delivery-boxes.webp',
   heroAlt: 'PARK Nonwoven stackable grey EPP takeaway box with a removable lid for commercial food delivery',
@@ -30,7 +30,7 @@ export const eppTakeawayTakeaways = [
   'Repeat handling. Moulded closed-cell EPP can recover after knocks that may crack single-use EPS (thermocol).',
   'Material specifications. PARK custom moulds EPP at 20–200 g/L. The material operates from -40°C to +110°C, and mono-material EPP is recyclable as Resin Code 5.',
   'Temperature trials. Check lid fit, load weight and any coolant together on your longest route, including the last stop.',
-  'Fleet rollout. Pilot one returnable route and compare total cost per trip before expanding.',
+  'Fleet rollout. Pilot one route to check reusable packaging logistics and compare total cost per trip before expanding.',
 ];
 
 export const eppTakeawayFaqs: readonly FaqQuestion[] = [

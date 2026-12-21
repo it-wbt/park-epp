@@ -6,10 +6,11 @@ import StructuredData from '../../../../components/StructuredData';
 import {Breadcrumb} from '../../../../components/shared';
 import {origin} from '../../../../lib/catalog';
 import {organizationId} from '../../../../lib/company';
-import {eppTakeawayArticle as article, eppTakeawayDescription as description, eppTakeawayFaqs, eppTakeawaySections, eppTakeawayTakeaways} from '../../../../lib/epp-takeaway-boxes-guide';
+import {eppTakeawayArticle as article, eppTakeawayDescription as articleDescription, eppTakeawayFaqs, eppTakeawaySections, eppTakeawayTakeaways} from '../../../../lib/epp-takeaway-boxes-guide';
 import {faqSchema} from '../../../../lib/faq-schema';
 
-const title = 'EPP Takeaway Boxes for Bulk Food Delivery | PARK Nonwoven';
+const title = 'EPP Takeaway Boxes: B2B Food Delivery Guide | PARK';
+const description = 'A B2B guide to EPP takeaway boxes for hot meals and chilled deliveries. Compare EPP thermo boxes with thermocol and plan a returnable route trial.';
 const siteOrigin = origin.replace(/\/$/,'');
 const articleUrl = `${siteOrigin}${article.href}`;
 
@@ -26,7 +27,7 @@ const articleSchema = {
   '@id':`${articleUrl}#article`,
   mainEntityOfPage:{'@type':'WebPage','@id':articleUrl},
   headline:article.title,
-  description,
+  description:articleDescription,
   image:[`${siteOrigin}${article.heroImage}`],
   author:{'@id':organizationId},
   publisher:{'@id':organizationId},

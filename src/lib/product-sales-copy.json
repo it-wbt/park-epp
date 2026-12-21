@@ -187,7 +187,7 @@
       "Lightweight and reusable"
     ],
     "uses": "Meal delivery, catering and food distribution",
-    "detail": "Use EPP takeaway boxes for meal delivery and catering. The lightweight, insulated format is designed for practical carrying and stacking. Choose the inner size around meal packs and the stacking layout around your vehicle or storage space; check the complete packed setup against the route’s temperature needs."
+    "detail": "Use EPP takeaway boxes for meal delivery and catering. The lightweight, insulated format is designed for practical carrying and stacking. Choose the thermal food box’s inner size around meal packs and the stacking layout around your vehicle or storage space; check the complete packed setup against the route’s temperature needs."
   },
   "catering-transport-boxes": {
     "summary": "Reusable EPP catering transport boxes for insulated meal delivery and food distribution.",
@@ -197,7 +197,7 @@
       "Reusable transport design"
     ],
     "uses": "Catering, kitchens and meal transport",
-    "detail": "EPP catering boxes are designed around meal containers, loading order and the delivery route. Specify payload, trip duration, stacking, cleaning and return handling, then validate the complete pack against the required time-temperature profile."
+    "detail": "Reusable EPP catering boxes for hot and cold food are designed around meal containers, loading order and the delivery route. Specify payload, trip duration, stacking, cleaning and return handling, then validate the complete pack against the required time-temperature profile."
   },
   "foldable-insulated-boxes": {
     "summary": "Insulated EPP boxes designed to reduce empty storage and return volume.",
@@ -207,7 +207,7 @@
       "Lightweight handling"
     ],
     "uses": "Returnable delivery and insulated transport",
-    "detail": "Reusable insulated delivery boxes need to fit both the outbound load and the return journey. Specify the payload, temperature profile, folding or nesting method, cleaning process and expected handling cycle before testing the complete pack."
+    "detail": "Foldable insulated boxes support reusable packaging logistics when they fit both the outbound load and the return journey. Specify the payload, temperature profile, folding or nesting method, cleaning process and expected handling cycle before testing the complete pack."
   },
   "reusable-industrial-containers": {
     "summary": "Reusable EPP transport containers and dunnage for industrial component handling.",
@@ -227,7 +227,7 @@
       "Returnable transport format"
     ],
     "uses": "Insulated distribution and delivery",
-    "detail": "Reusable EPP cooler boxes need to be specified as a complete transport pack. Define the payload, coolant, route duration, ambient conditions, closure and cleaning process, then validate the temperature profile with representative tests."
+    "detail": "Specify a reusable EPP cooler as a complete cold chain container. When specifying insulated boxes for frozen food such as ice cream, define the payload, coolant, route duration, ambient conditions, closure and cleaning process, then validate the temperature profile with representative tests."
   },
   "lightweight-foam-pallets": {
     "summary": "Lightweight EPP pallet forms for moving packaged goods.",
