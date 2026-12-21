@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import StructuredData from './StructuredData';
 import QualityCertifications from './QualityCertifications';
 import {faqSchema,type FaqQuestion} from '../lib/faq-schema';
@@ -8,6 +9,8 @@ type AppendixContent={
   reviewNote:string;
   bullets:string[];
   faqs:FaqQuestion[];
+  qualityHeading?:string;
+  trustBlock?:boolean;
 };
 
 const content:Record<string,AppendixContent>={
@@ -143,6 +146,78 @@ const content:Record<string,AppendixContent>={
       {question:'How can reusable packaging fit a solar supply chain?',answer:'Describe collection, inspection, cleaning and return handling. Suitable closed-loop packaging can be planned for 100+ supply-chain trips; confirm the design against the actual route and payload.'},
     ],
   },
+  'products-hard-disks-packaging':{
+    engineering:'Hard-disk packaging development starts with drive dimensions, connector clearance, quantity per pack and the handling route. Closed-cell Expanded Polypropylene (EPP) can be custom moulded at 20–200 g/L. Compartment geometry and material density should be reviewed around the storage and transport requirements for the specific drive format.',
+    designNote:'Provide a current drawing or sample, including connector locations and surfaces that need clearance. State the pack arrangement, handling stages, storage conditions and any customer-defined transport requirements. If additional requirements apply, identify them for project-specific review; this page does not claim an ESD certification or a tested performance result.',
+    reviewNote:'Evaluate the complete fitted pack against the drive, handling route and requirements defined for the application.',
+    bullets:['Custom EPP moulding density: 20–200 g/L; 30–60 g/L is standard for returnable dunnage.','EPP operating temperature range: -40°C to +110°C.','Resin Code 5 EPP is 100% recyclable; 100+ trips apply to suitable closed-loop packaging.'],
+    qualityHeading:'Quality Standards & Manufacturing Scale',trustBlock:true,
+    faqs:[
+      {question:'What details are needed to design hard-disk EPP packaging?',answer:'Share the drive format, dimensions, connector clearance, quantity per pack, storage conditions and handling route. A drawing or sample helps define the compartment layout.'},
+      {question:'Does EPP density alone confirm protection for a hard disk?',answer:'No. The 20–200 g/L range describes custom moulding options. Compartment geometry and transport requirements also need review for the intended drive and pack.'},
+      {question:'Does this page claim ESD certification?',answer:'No. ESD certification or test results are not claimed here. Identify any customer-required ESD or transport criteria so they can be reviewed for the specific project.'},
+    ],
+  },
+  'products-hydraulic-manifold-insulation':{
+    engineering:'A hydraulic-manifold insulation brief should identify the equipment envelope, pipe connections, access points and operating conditions. Closed-cell Expanded Polypropylene (EPP) can be custom moulded at 20–200 g/L. Review a fitted shape around the manifold and its interfaces; density alone does not establish the behaviour of the complete assembly.',
+    designNote:'Provide dimensions or a drawing showing each connection, service access requirement, adjoining part and available clearance. Include the temperature profile and assembly steps relevant to the application. Note which surfaces need coverage and which must remain accessible so the proposed form can be considered around the real equipment.',
+    reviewNote:'Confirm the candidate geometry and material selection against the intended operating profile and assembly requirements.',
+    bullets:['Custom EPP moulding density: 20–200 g/L; 30–60 g/L is standard for returnable dunnage.','EPP operating temperature range: -40°C to +110°C.','Resin Code 5 EPP is 100% recyclable; 100+ trips apply to suitable returnable packaging.'],
+    qualityHeading:'Quality Standards & Manufacturing Scale',trustBlock:true,
+    faqs:[
+      {question:'What should a hydraulic-manifold insulation enquiry include?',answer:'Include a drawing, connection positions, dimensions, service access needs, operating temperatures and assembly constraints. Identify the surfaces to cover and the interfaces that need clearance.'},
+      {question:'What EPP density should be used for a manifold form?',answer:'PARK’s custom moulding range is 20–200 g/L. Select a candidate only after reviewing the component geometry and application conditions; the range is not a project-specific recommendation.'},
+      {question:'Does the stated temperature range guarantee the assembly rating?',answer:'No. The stated EPP operating range is -40°C to +110°C. Review the complete assembly and its actual temperature profile before confirming suitability.'},
+    ],
+  },
+  'products-hvac-insulation-housings':{
+    engineering:'HVAC insulation housing development depends on equipment geometry, thermal interfaces, joints, seals and service access. Closed-cell Expanded Polypropylene (EPP) can be custom moulded at 20–200 g/L. Discuss the housing as part of the complete equipment design, including surrounding components and the intended operating profile.',
+    designNote:'Share an equipment drawing with connection locations, mounting points, wall transitions and adjacent parts. Note operating temperatures, access needed for maintenance and assembly constraints. These details help frame a fitted housing discussion without assuming a thermal result or equipment-level performance from the material range alone.',
+    reviewNote:'Review the complete housing and equipment interfaces against the defined operating conditions and assembly needs.',
+    bullets:['Custom EPP moulding density: 20–200 g/L; 30–60 g/L is standard for returnable dunnage.','EPP operating temperature range: -40°C to +110°C.','Resin Code 5 EPP is 100% recyclable; 100+ trips apply to suitable returnable packaging.'],
+    qualityHeading:'Quality Standards & Manufacturing Scale',trustBlock:true,
+    faqs:[
+      {question:'What details help scope an HVAC insulation housing?',answer:'Provide the equipment envelope, connection and mounting points, adjacent parts, service access requirements and operating temperature profile. A drawing helps establish the housing interfaces.'},
+      {question:'Can the EPP temperature range be treated as an HVAC rating?',answer:'No. -40°C to +110°C is the stated material operating range. The equipment and full assembly need review against their actual operating profile and interfaces.'},
+      {question:'How should density be selected for a custom housing?',answer:'Custom EPP moulding is available from 20–200 g/L. Consider a candidate with the housing geometry and application brief; density alone does not specify equipment performance.'},
+    ],
+  },
+  'products-drone-components':{
+    engineering:'A drone-component brief should describe the assembly envelope, installed equipment, interfaces and defined impact or handling requirements. Closed-cell Expanded Polypropylene (EPP) can be custom moulded at 20–200 g/L. Review the proposed shape within the complete drone design; the material range alone does not establish flight, impact or safety performance.',
+    designNote:'Provide a current assembly drawing with equipment locations, attachment interfaces, available clearances and the operating conditions. State the component’s role and any programme-defined evaluation requirements. Keep protective transit packaging as a separate part of the brief, including the item, pack quantity and handling route.',
+    reviewNote:'Assess the finished component in its complete assembly against the project’s stated design and validation criteria.',
+    bullets:['Custom EPP moulding density: 20–200 g/L; 30–60 g/L is standard for returnable dunnage.','EPP operating temperature range: -40°C to +110°C.','Resin Code 5 EPP is 100% recyclable; 100+ trips apply to suitable returnable packaging.'],
+    qualityHeading:'Quality Standards & Manufacturing Scale',trustBlock:true,
+    faqs:[
+      {question:'What should a custom drone-component brief include?',answer:'Share the assembly envelope, installed equipment, interfaces, dimensions, operating conditions and project-defined evaluation requirements. Drawings help identify fit and clearance constraints.'},
+      {question:'Does EPP density determine drone performance?',answer:'No. The 20–200 g/L range describes custom moulding options. It does not establish flight, impact or safety performance for the complete drone.'},
+      {question:'Does the 100+ trip figure apply to drone components?',answer:'No. It applies to suitable closed-loop returnable packaging, not the service life of a drone component. Transit packaging needs a separate application review.'},
+    ],
+  },
+  'products-heat-pump-covers':{
+    engineering:'Heat-pump cover development starts with the assembly envelope, pipe connections, openings, mounting points and access needs. Closed-cell Expanded Polypropylene (EPP) can be custom moulded at 20–200 g/L. Discuss a candidate form around the complete equipment and its temperature profile; do not infer system performance from the material range alone.',
+    designNote:'Provide a drawing that shows adjoining components, connection positions, clearances and any service access needed after assembly. Include operating conditions and the assembly sequence. Identify whether the request concerns a component cover or separate returnable packaging, so design and transport requirements stay clear.',
+    reviewNote:'Check the proposed form against the equipment interfaces and operating conditions defined for the project.',
+    bullets:['Custom EPP moulding density: 20–200 g/L; 30–60 g/L is standard for returnable dunnage.','EPP operating temperature range: -40°C to +110°C.','Resin Code 5 EPP is 100% recyclable; 100+ trips apply to suitable closed-loop packaging.'],
+    qualityHeading:'Quality Standards & Manufacturing Scale',trustBlock:true,
+    faqs:[
+      {question:'What details help develop a heat-pump cover?',answer:'Share the equipment envelope, openings, pipe connections, mounting points, adjoining components, service access needs and operating profile. A drawing helps define the fitted geometry.'},
+      {question:'Does the stated EPP range confirm heat-pump system performance?',answer:'No. The stated material operating range is -40°C to +110°C. Review the full equipment assembly and its actual operating conditions before confirming suitability.'},
+      {question:'Is 30–60 g/L the standard density for a heat-pump cover?',answer:'No. That range is standard for returnable dunnage. Custom EPP moulding spans 20–200 g/L; a candidate cover density depends on the part and its application.'},
+    ],
+  },
+  'products-energy-absorbers-for-bumpers':{
+    engineering:'A bumper energy-absorber brief should define the vehicle envelope, adjoining parts, interface geometry and programme load cases. Closed-cell Expanded Polypropylene (EPP) can be custom moulded at 20–200 g/L. Assess the finished absorber within the complete bumper assembly; the material range does not establish impact or vehicle safety performance.',
+    designNote:'Share the relevant bumper drawing, component boundaries, attachment points, adjacent parts and programme-defined evaluation criteria. Describe the load cases and operating conditions to be considered. Keep transport dunnage requirements separate from the absorber’s component design and validation brief.',
+    reviewNote:'Review the absorber geometry in the complete assembly against the specific programme requirements and validation plan.',
+    bullets:['Custom EPP moulding density: 20–200 g/L; 30–60 g/L is standard for returnable dunnage.','EPP operating temperature range: -40°C to +110°C.','Resin Code 5 EPP is 100% recyclable; 100+ trips apply to suitable returnable packaging.'],
+    qualityHeading:'Quality Standards & Manufacturing Scale',trustBlock:true,
+    faqs:[
+      {question:'What should a bumper absorber project brief include?',answer:'Provide the bumper envelope, component interfaces, adjacent parts, defined load cases and programme evaluation requirements. Include the drawing revision and validation plan where available.'},
+      {question:'Does the EPP density range confirm impact performance?',answer:'No. The 20–200 g/L range describes custom moulding options. It does not establish an absorber’s impact or vehicle safety performance; assess the complete design against programme criteria.'},
+      {question:'Do 100+ supply-chain trips describe bumper absorber life?',answer:'No. The 100+ figure applies to suitable closed-loop returnable packaging. It is not a service-life claim for a bumper absorber.'},
+    ],
+  },
 };
 
 export default function EngineeringSeoAppendix({page,productName}:{page?:string;productName?:string}){
@@ -178,9 +253,10 @@ export default function EngineeringSeoAppendix({page,productName}:{page?:string;
       <div className="section-heading">
         <div>
           <p className="eyebrow">CERTIFICATIONS</p>
-          <h2>Quality Certifications</h2>
+          <h2>{selected.qualityHeading||'Quality Certifications'}</h2>
         </div>
       </div>
+      {selected.trustBlock&&<p>PARK lists ISO 9001:2015, ISO 14001:2015, ISO 45001:2018 and MSME ZED Gold among its quality credentials. Review <Link href="/certifications/">certificate details</Link> or <Link href="/contact/">contact PARK</Link> to discuss your application.</p>}
       <QualityCertifications/>
     </section>
     <section className="section tight-top faq" aria-labelledby="engineering-faq-heading">
