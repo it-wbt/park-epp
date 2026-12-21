@@ -35,6 +35,8 @@ export default function EppTakeawayBoxesBlog() {
         <li><strong>Temperature drift.</strong> Test the longest route and the last stop. Lid openings, packing and ambient conditions affect both materials.</li>
         <li><strong>Recurring purchases.</strong> Compare the replacement spend per trip with the cost of collecting, washing and inspecting reusable boxes.</li>
       </ul>
+      <p><strong>Reusable EPP cost per trip</strong> = (box purchase + collection + washing + inspection + replacement) ÷ completed delivery trips.</p>
+      <p><strong>Single-use EPS cost per trip</strong> = (box purchases + disposal) ÷ completed delivery trips. Use the same period, route and load for both totals.</p>
     </section>
 
     <section id="custom-moulded-epp" className={styles.section}>
@@ -43,7 +45,7 @@ export default function EppTakeawayBoxesBlog() {
       <ol>
         <li><strong>Fit the stack to the route.</strong> Share the tray footprint, loaded weight, trolley dimensions and how staff lift the boxes. Review a loaded sample for grip access, lid fit and stack stability.</li>
         <li><strong>Choose a density around the handling task.</strong> PARK’s custom moulding range is 20–200 g/L. Work through <Link href="/materials/epp-grade-selection/">EPP density and grade selection</Link> with the box geometry, load and expected handling in view.</li>
-        <li><strong>Plan the return loop.</strong> EPP can recover after knocks. PARK’s standard returnable dunnage is engineered for 100+ closed-loop trips. Use a route trial to set a service target for your box and decide who collects, washes, inspects and retires units.</li>
+        <li><strong>Plan the return loop.</strong> PARK uses 100+ closed-loop trips as an engineering target for industrial returnable EPP packaging (dunnage). Establish the takeaway box’s service life on your own route, using its geometry, handling and washing routine.</li>
         <li><strong>Test the packed box.</strong> PARK lists a material operating range of -40°C to +110°C. Validate the lid, load, packing method and route together against your temperature and hygiene requirements.</li>
         <li><strong>Arrange recovery.</strong> Mono-material EPP is 100% recyclable as Resin Code 5. Confirm who will collect retired boxes and which condition they must be in.</li>
       </ol>
@@ -51,8 +53,8 @@ export default function EppTakeawayBoxesBlog() {
 
     <section id="epp-vs-eps" className={styles.section}>
       <span className={styles.sectionIndex}>04</span>
-      <h2>Thermocol Alternative for Bulk Packaging: EPP vs EPS</h2>
-      <TakeawayBoxPhoto src="/images/products/branded/eps-transport-boxes.webp" alt="White PARK Nonwoven EPS thermocol transport box with its lid lifted" width={1536} height={1024} caption="An EPS transport box. Compare its lid, corners and stacking surfaces with the EPP carrier above."/>
+      <h2>EPP vs. EPS (Thermocol): Bulk Food Transport Comparison</h2>
+      <TakeawayBoxPhoto src="/images/products/branded/eps-transport-boxes.webp" alt="White EPS thermocol transport box with its lid lifted" width={1536} height={1024} caption="An EPS transport box. Compare its lid, corners and stacking surfaces with the EPP carrier above."/>
       <div className={styles.tableWrap} role="region" aria-label="EPP and EPS delivery box comparison" tabIndex={0}>
         <table>
           <thead><tr><th scope="col">Decision point</th><th scope="col">Moulded EPP</th><th scope="col">Single-use EPS / thermocol</th></tr></thead>
@@ -64,11 +66,11 @@ export default function EppTakeawayBoxesBlog() {
 
     <section id="fleet-applications" className={styles.section}>
       <span className={styles.sectionIndex}>05</span>
-      <h2>Where Reusable Cold Chain Shipping Containers &amp; Delivery Boxes Fit Best</h2>
+      <h2>Where Reusable EPP Food &amp; Cold-Chain Boxes Fit Best</h2>
       <ul>
-        <li><strong>Bulk catering.</strong> Match the box to sealed pans and the order in which staff unload them at the venue. Confirm who collects the empties after service.</li>
-        <li><strong>Central kitchens and institutional meal routes.</strong> Check loaded stack height against trolley and vehicle space. Set aside a place to count and stage used boxes when they come back.</li>
-        <li><strong>Chilled supply chains.</strong> Leave room for any coolant in the packing plan and include loading delays, handoffs and the last stop in the temperature trial.</li>
+        <li><strong>Bulk catering.</strong> Compare <Link href="/products/catering-transport-boxes/">catering transport boxes</Link> for sealed pans with <Link href="/products/stackable-delivery-boxes/">stackable insulated delivery boxes</Link> for packed meals. Match the box to unloading order and agree who collects the empties.</li>
+        <li><strong>Central kitchens and institutional meal routes.</strong> Consider <Link href="/products/foldable-insulated-boxes/">foldable insulated boxes</Link> when empty returns take up vehicle space. Check loaded stack height and the folded footprint.</li>
+        <li><strong>Chilled supply chains.</strong> Compare <Link href="/products/reusable-industrial-coolers/">reusable industrial coolers</Link> for chilled loads and <Link href="/products/ice-cube-boxes/">ice cube boxes</Link> for ice. During route trials, check lid seal fit and drainage where applicable. If you use phase-change coolant plates, trial their size and placement with the actual load through the final stop.</li>
       </ul>
       <TakeawayBoxPhoto src="/images/products/branded/catering-transport-boxes.webp" alt="PARK Nonwoven front-loading EPP catering transport box with rails for pans" width={1312} height={1199}/>
       <p>Pick a route where the kitchen can count outgoing and returned boxes. Have the people who load and wash them try the sample. Run separate checks for hot and chilled loads, using the quality team’s temperature and cleaning criteria.</p>
@@ -78,7 +80,7 @@ export default function EppTakeawayBoxesBlog() {
       <span className={styles.eyebrow}>06 / REQUEST A CUSTOM QUOTE</span>
       <h2>Choosing Park Nonwoven as Your EPP Insulated Box Manufacturer in India</h2>
       <p>PARK Group was founded in 1997, is headquartered in Panipat and has 12+ manufacturing plants. Review the named sites and certificate scopes for its <Link href="/certifications/">ISO-certified manufacturing standards</Link>, including ISO 9001:2015, ISO 14001:2015 and ISO 45001:2018, alongside MSME ZED Gold.</p>
-      <p>Share your tray sizes, quantities, loads, delivery conditions and return process so PARK can discuss a design around your requirements.</p>
+      <p>Review PARK’s <Link href="/expertise/">custom moulding and tooling expertise</Link>, then share your tray sizes, quantities, loads, delivery conditions and return process to discuss a design.</p>
       <div><Link href="/contact/">Request Custom B2B EPP Box Quote</Link></div>
     </section>
 

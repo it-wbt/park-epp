@@ -2,7 +2,8 @@
 .main{min-width:0}
 .takeaways{margin:0 0 30px;padding:26px;border:1px solid #d5e6df;border-radius:12px;background:#edf6f2}
 .eyebrow{display:block;margin:0 0 20px;color:#1e726b;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
-.takeaways>p{display:flex;align-items:flex-start;gap:10px;margin:10px 0;color:#345b61;font-size:14px;line-height:1.75}
+.takeawayList{margin:0;padding:0;list-style:none}
+.takeaways>p,.takeawayList>li{display:flex;align-items:flex-start;gap:10px;margin:10px 0;color:#345b61;font-size:14px;line-height:1.75}
 .takeaways svg{width:17px;height:17px;flex-shrink:0;margin-top:3px;color:#4b8e66}
 .sidebar{--sidebar-offset:120px;position:sticky;top:var(--sidebar-offset);display:flex;flex-direction:column;max-height:calc(100dvh - var(--sidebar-offset) - 20px);padding:30px;border:1px solid #dce8e7;border-radius:12px;background:#f7faf9}
 .sidebar>.eyebrow{margin-bottom:20px;color:#366971}

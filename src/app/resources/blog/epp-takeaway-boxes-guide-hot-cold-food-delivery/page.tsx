@@ -9,7 +9,7 @@ import {organizationId} from '../../../../lib/company';
 import {eppTakeawayArticle as article, eppTakeawayDescription as description, eppTakeawayFaqs, eppTakeawaySections, eppTakeawayTakeaways} from '../../../../lib/epp-takeaway-boxes-guide';
 import {faqSchema} from '../../../../lib/faq-schema';
 
-const title = 'EPP Takeaway Boxes for Bulk & Insulated Logistics | Park Nonwoven';
+const title = 'EPP Takeaway Boxes for Bulk Food Delivery | PARK Nonwoven';
 const siteOrigin = origin.replace(/\/$/,'');
 const articleUrl = `${siteOrigin}${article.href}`;
 
@@ -51,7 +51,7 @@ export default function EppTakeawayBoxesArticle() {
     <StructuredData data={breadcrumbSchema}/>
     <div className="container"><Breadcrumb items={[{name:'Resources',href:'/resources/'},{name:'Buying guide'}]}/></div>
     <ResourceBlogHeader category={article.category} title={article.title} intro={article.bodyIntro} readMinutes={article.readMinutes}/>
-    <ResourceBlogLayout sections={eppTakeawaySections} takeaways={eppTakeawayTakeaways} beforeTakeaways={<EppTakeawayBoxesHero/>} takeawaysHeading="Quick takeaway">
+    <ResourceBlogLayout sections={eppTakeawaySections} takeaways={eppTakeawayTakeaways} beforeTakeaways={<EppTakeawayBoxesHero/>} takeawaysHeading="Key Engineering Takeaways" takeawaysAsList>
       <EppTakeawayBoxesBlog/>
     </ResourceBlogLayout>
   </>;

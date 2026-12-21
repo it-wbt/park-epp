@@ -4,13 +4,17 @@ import styles from './ResourceBlogLayout.module.css';
 
 export type ResourceBlogSectionLink={id:string,label:string};
 
-export default function ResourceBlogLayout({sections,takeaways,children,beforeTakeaways,compactSidebar=false,takeawaysHeading='What to keep in mind'}:{sections:readonly ResourceBlogSectionLink[],takeaways:readonly string[],children:ReactNode,beforeTakeaways?:ReactNode,compactSidebar?:boolean,takeawaysHeading?:string}){
+export default function ResourceBlogLayout({sections,takeaways,children,beforeTakeaways,compactSidebar=false,takeawaysHeading='What to keep in mind',takeawaysAsList=false}:{sections:readonly ResourceBlogSectionLink[],takeaways:readonly string[],children:ReactNode,beforeTakeaways?:ReactNode,compactSidebar?:boolean,takeawaysHeading?:string,takeawaysAsList?:boolean}){
+  const Takeaway = takeawaysAsList ? 'li' : 'p';
+  const takeawayItems = takeaways.map(item=><Takeaway key={item}>
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10 4 4 8-8" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>{item}
+  </Takeaway>);
   return <div className={styles.layout} id="article-content">
     <div className={styles.main}>
       {beforeTakeaways}
       <div className={styles.takeaways}>
         <span className={styles.eyebrow}>{takeawaysHeading}</span>
-        {takeaways.map(item=><p key={item}><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m4 10 4 4 8-8" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>{item}</p>)}
+        {takeawaysAsList ? <ul className={styles.takeawayList} role="list">{takeawayItems}</ul> : takeawayItems}
       </div>
       {children}
     </div>

@@ -14,7 +14,7 @@ export const eppTakeawayArticle = {
   heroHeight: 1024,
 };
 
-export const eppTakeawayDescription = 'Beginner-friendly B2B guide to reusable EPP takeaway boxes and insulated transport containers. Learn how EPP solves thermocol breakage across -40°C to +110°C and 100+ trips.';
+export const eppTakeawayDescription = 'A B2B guide to EPP takeaway boxes for hot meals and chilled deliveries. Compare EPP with thermocol, plan route trials and estimate packaging cost per trip.';
 
 export const eppTakeawaySections = [
   {id:'what-are-epp-boxes',label:'What EPP boxes are'},
@@ -27,18 +27,20 @@ export const eppTakeawaySections = [
 ] as const;
 
 export const eppTakeawayTakeaways = [
-  'EPP takeaway boxes are insulated outer carriers for packed meals and chilled goods. The foam can spring back after handling knocks, which makes it worth comparing with single-use thermocol on routes where boxes come back.',
-  'Start with one repeat route and review the loaded stack, the temperature profile and the cleaning process before committing to a fleet rollout.',
+  'Repeat handling. Moulded closed-cell EPP can recover after knocks that may crack single-use EPS (thermocol).',
+  'Material specifications. PARK custom moulds EPP at 20–200 g/L. The material operates from -40°C to +110°C, and mono-material EPP is recyclable as Resin Code 5.',
+  'Temperature trials. Check lid fit, load weight and any coolant together on your longest route, including the last stop.',
+  'Fleet rollout. Pilot one returnable route and compare total cost per trip before expanding.',
 ];
 
 export const eppTakeawayFaqs: readonly FaqQuestion[] = [
   {
-    question:'How do EPP vs EPS insulated delivery boxes compare for commercial fleets?',
-    answer:'EPP can recover after handling impacts. PARK standard returnable dunnage is engineered for 100+ closed-loop trips, while single-use EPS (thermocol) is typically discarded after delivery and may crack or crush on impact. Verify the finished box’s service life on your route.',
+    question:'How do moulded EPP delivery boxes compare to single-use EPS for commercial fleets?',
+    answer:'Moulded EPP can recover after handling impacts and can be designed for return trips. Single-use EPS (thermocol) may crack or crush after a hard knock and is typically discarded after delivery. Compare finished boxes for stacking, cleaning and service life on your route.',
   },
   {
-    question:'Can a hot and cold food transport box for B2B use handle extreme temperatures?',
-    answer:'PARK lists an operating range of -40°C to +110°C for closed-cell EPP. That material range can inform designs for hot meals and chilled loads. Test the packed box on each route to confirm the required food temperature profile.',
+    question:'Can reusable EPP food transport boxes handle both hot meals and chilled loads?',
+    answer:'EPP boxes can be designed for hot meals or chilled loads. PARK’s closed-cell EPP has a material operating range of -40°C to +110°C. Test the fully packed box separately for each use to confirm that it maintains the temperature your route requires.',
   },
   {
     question:'How can bulk buyers work with an EPP insulated box manufacturer in India?',
@@ -47,7 +49,7 @@ export const eppTakeawayFaqs: readonly FaqQuestion[] = [
 ];
 
 export const eppTakeawayComparison = [
-  ['Reuse life', 'PARK standard returnable dunnage is engineered for 100+ trips. Confirm the target for the finished box.', 'Single-use EPS boxes are typically specified for one delivery.'],
+  ['Reuse life', 'Designed for repeat routes. Set the service life of the finished box through route trials and inspection.', 'Single-use EPS boxes are typically specified for one delivery.'],
   ['Operating temperature', '-40°C to +110°C for PARK EPP. Validate the packed container on the route.', 'Ask for the supplier’s limit for the specific EPS box.'],
   ['Impact recovery and cracking', 'Resilient foam can recover after knocks. Inspect lids and stack points between trips.', 'Foam can crack or crush after a damaging impact.'],
   ['Moisture and oil exposure', 'Closed cells limit moisture uptake. Check lid fit, residues and wash compatibility.', 'Check the box, seams and surface condition for water or oil from spills.'],
