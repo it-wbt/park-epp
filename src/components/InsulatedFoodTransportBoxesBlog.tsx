@@ -1,5 +1,6 @@
 import RelatedBlogProducts from './RelatedBlogProducts';
 import Link from 'next/link';
+import {eppTakeawayArticle} from '../lib/epp-takeaway-boxes-guide';
 import styles from './InsulatedFoodTransportBoxesBlog.module.css';
 
 export const foodTransportGuideSections = [
@@ -90,6 +91,8 @@ export default function InsulatedFoodTransportBoxesBlog(){
 
       <h3>1. Stackable &amp; Insulated Food Delivery Boxes</h3>
       <p>For catering routes, compare <Link href="/products/stackable-delivery-boxes/">Stackable Delivery Boxes</Link> and <Link href="/products/stackable-delivery-boxes/">insulated food delivery boxes</Link>. Specify container footprint, loading order and lid fit. If you need interlocking lids or multi-tier stacking, verify a loaded sample for stability. Validate hot and chilled transport separately using the intended contents, coolant, packing method and route. “Insulated” alone does not promise a holding time.</p>
+
+      <p>Use our <Link href={eppTakeawayArticle.href}>B2B guide to EPP takeaway boxes</Link> to plan a trial route, from loading the first stack to collecting and inspecting the empties.</p>
 
       <h3>2. Foldable Insulated Boxes for Space-Saving Return Logistics</h3>
       <p>Empty packaging uses vehicle and storage space. A <Link href="/products/foldable-insulated-boxes/">foldable insulated box</Link> can reduce empty volume when its design suits the team. Check the folding method, attached closures, loose parts, reset time and clean storage. Compare loaded and folded space, then train operators to fold and reopen boxes consistently.</p>

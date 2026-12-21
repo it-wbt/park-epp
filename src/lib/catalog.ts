@@ -3,6 +3,7 @@ import productSalesCopy from './product-sales-copy.json';
 import {productCopy} from './content';
 import {industryStories} from './industry-stories';
 import {eppDunnageArticle} from './epp-dunnage-guide';
+import {eppTakeawayArticle} from './epp-takeaway-boxes-guide';
 import {isCanonicalProduct} from './canonical-routes';
 export const brand = 'Parknonwoven EPP';
 export const origin = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.parknonwoven-epp.com';
@@ -86,4 +87,5 @@ export const blogArticles = [
  {slug:'lithium-ion-battery-packaging-epp-trays',href:'/resources/blog/lithium-ion-battery-packaging-epp-trays/',title:'Lithium Battery Packaging: Molded EPP Trays & Shipping Guide',category:'Battery packaging',intro:'Compare EPP foam and molded pulp for EV battery packaging, specify cell-tray density and vibration tests, and prepare a custom EPP tray quotation brief.',bodyIntro:'PARK Nonwoven develops custom molded EPP tray layouts for lithium-ion cells and battery modules around dimensions, payload, handling and return requirements. For EV battery packaging, compare materials under actual moisture, vibration and stacking conditions, then specify the cell pockets, electrical requirements and complete shipping pack. Use the engineering answers below to prepare a drawing-led quotation brief.',readMinutes:6,heroImage:'/images/lithium-ion-battery-returnable-epp-packaging.webp',heroAlt:'Stackable molded EPP dunnage trays for handling and transporting lithium-ion batteries'},
  {slug:'epp-vs-eps-insulated-food-delivery-boxes',href:'/resources/blog/epp-vs-eps-insulated-food-delivery-boxes/',title:'EPP vs. EPS Insulated Food Delivery Boxes: Commercial Buying Guide',category:'Insulated food transport',intro:'Compare molded EPP and EPS insulated food delivery boxes for catering and cold-chain routes. Review durability, cleaning, return logistics and the details to confirm before choosing a pack.',bodyIntro:'Commercial catering and cold-chain teams need insulated boxes that fit their containers, routes and daily handling routines. EPP and EPS can both help slow heat transfer, but impact behaviour, cleaning, return logistics and the design of the finished box differ. This buying guide explains what to compare, what to confirm with a supplier and how Park Nonwoven can discuss a box around your application.',readMinutes:5,heroImage:'/images/products/cooler.webp',heroAlt:'Insulated reusable transport container for catering and cold-chain handling'},
  eppDunnageArticle,
+ eppTakeawayArticle,
 ];
