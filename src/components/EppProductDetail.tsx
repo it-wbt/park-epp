@@ -1,4 +1,3 @@
-import QualityCertifications from './QualityCertifications';
 import StackableDeliveryFaq from './StackableDeliveryFaq';
 import BatteryPackagingFaq from './BatteryPackagingFaq';
 import ResponsiveImage from './ResponsiveImage';
@@ -63,7 +62,6 @@ export default function EppProductDetail({product}:{product:Product}) {
     <div><dt>Your requirement</dt><dd>Share the size, quantity and intended use for a product-specific quote.</dd></div>
    </dl></div>
   </section>
-  {['lithium-ion-battery-packaging','stackable-delivery-boxes','heat-pump-covers','solar-cells-packaging'].includes(product.slug)&&<QualityCertifications/>}
   {product.slug==='stackable-delivery-boxes'&&<StackableDeliveryFaq/>}
   {product.slug==='lithium-ion-battery-packaging'&&<BatteryPackagingFaq/>}
   <section id="enquire" className={styles.enquiry} aria-labelledby="product-enquiry-heading">

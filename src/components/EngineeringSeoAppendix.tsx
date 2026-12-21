@@ -145,21 +145,33 @@ const content:Record<string,AppendixContent>={
   },
 };
 
-export default function EngineeringSeoAppendix({page}:{page:string}){
-  const entry=content[page];
-  if(!entry)return null;
+export default function EngineeringSeoAppendix({page,productName}:{page?:string;productName?:string}){
+  const entry=page?content[page]:undefined;
+  const productEntry:AppendixContent|undefined=productName?{
+    engineering:`For ${productName} projects, start with the part drawing, dimensions, interfaces, load or payload, and operating conditions. Closed-cell Expanded Polypropylene (EPP) is custom moulded at 20–200 g/L. Density is one design input; discuss a candidate component against the specific application brief.`,
+    designNote:'Include the drawing revision, important contact surfaces, and any assembly or handling steps. For packaging, also describe payload, route, cleaning, inspection and the return plan. Keep the operating profile and any project-defined validation requirements with the brief.',
+    reviewNote:'Review the finished design against its specified application; the material range alone does not confirm product suitability or performance.',
+    bullets:['Custom EPP moulding density: 20–200 g/L; standard returnable dunnage: 30–60 g/L.','EPP operating temperature range: -40°C to +110°C.','Resin Code 5 EPP is 100% recyclable; 100+ closed-loop trips apply to suitable returnable packaging.'],
+    faqs:[
+      {question:`What information should I share about ${productName}?`,answer:'Share a drawing or sample, dimensions, interfaces, load or payload, and operating conditions. For packaging, include the transport route, handling, cleaning and return requirements.'},
+      {question:'What EPP density options are available?',answer:'Custom EPP moulding is available across 20–200 g/L. The standard range for returnable dunnage is 30–60 g/L. These ranges are starting points, not a product-specific grade recommendation.'},
+      {question:'Does 100+ trips apply to every EPP product?',answer:'No. The 100+ figure refers to suitable closed-loop returnable packaging. It is not a service-life claim for every product or component.'},
+    ],
+  }:undefined;
+  const selected=entry||productEntry;
+  if(!selected)return null;
   return <section className="section" aria-label="Engineering and quality information">
     <section className="detail-body">
       <div>
         <p className="eyebrow">APPLICATION ENGINEERING</p>
         <h2>Key Engineering &amp; Performance Advantages</h2>
-        <p>{entry.engineering}</p>
-        <p>{entry.designNote}</p>
-        <p>{entry.reviewNote}</p>
+        <p>{selected.engineering}</p>
+        <p>{selected.designNote}</p>
+        <p>{selected.reviewNote}</p>
       </div>
       <aside className="aside-box">
         <h3>Material reference</h3>
-        <ul>{entry.bullets.map(item=><li key={item}>{item}</li>)}</ul>
+        <ul>{selected.bullets.map(item=><li key={item}>{item}</li>)}</ul>
       </aside>
     </section>
     <section className="section tight-top">
@@ -178,8 +190,8 @@ export default function EngineeringSeoAppendix({page}:{page:string}){
           <h2 id="engineering-faq-heading">Frequently Asked Questions</h2>
         </div>
       </div>
-      {entry.faqs.map(({question,answer})=><details key={question}><summary>{question}<span aria-hidden="true">+</span></summary><p>{answer}</p></details>)}
+      {selected.faqs.map(({question,answer})=><details key={question}><summary>{question}<span aria-hidden="true">+</span></summary><p>{answer}</p></details>)}
     </section>
-    <StructuredData data={faqSchema(entry.faqs)}/>
+    <StructuredData data={faqSchema(selected.faqs)}/>
   </section>;
 }
