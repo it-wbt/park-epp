@@ -23,16 +23,21 @@ const productHeadings:Record<string,string>={
  'vehicle-energy-absorbers':'EPP Automotive Energy Absorbers',
  'energy-absorbers-for-bumpers':'EPP Bumper Energy Absorbers',
  'sports-helmet-foam-liners':'EPP Sports Helmet Foam Liners',
- 'catering-transport-boxes':'EPP Catering Transport Boxes',
+ 'catering-transport-boxes':'EPP Insulated Catering Food Boxes',
  'foldable-insulated-boxes':'Foldable EPP Insulated Boxes',
- 'reusable-industrial-coolers':'Reusable EPP Cooler Boxes',
+ 'reusable-industrial-coolers':'Reusable EPP Insulated Cooler Boxes',
  'insulated-food-transport-boxes':'Insulated EPP Food Transport Boxes',
  'ice-cube-boxes':'Reusable EPP Ice Boxes',
  'insulated-food-delivery-boxes':'Insulated EPP Food Delivery Boxes',
  'battery-protective-inserts':'EPP Battery Protection Inserts',
  'drone-components':'EPP Drone Components',
  'lightweight-foam-pallets':'Lightweight EPP Pallets',
- 'industrial-pallet-boxes':'EPP Industrial Pallet Boxes'
+ 'industrial-pallet-boxes':'EPP Industrial Pallet Boxes',
+ 'solar-cells-packaging':'EPP Solar Cells Packaging',
+ 'mobility-foam-components':'EPP Automotive Components',
+ 'door-impact-pad':'EPP Automotive Door Impact Pad',
+ 'head-absorber':'EPP Automotive Head Absorber',
+ 'energy-absorbers':'EPP Automotive Energy Absorbers'
 };
 
 export default function EppProductDetail({product}:{product:Product}) {

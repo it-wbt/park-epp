@@ -4,7 +4,7 @@ export const eppDunnageArticle = {
   title: 'Custom EPP Dunnage Trays & Returnable Industrial Packaging in India',
   category: 'Industrial returnable packaging',
   intro: 'Specify custom EPP trays and dunnage boxes around your parts, stacking loads and return route. Compare EPP, PU, corrugated and EPS before preparing a packaging brief.',
-  bodyIntro: 'Custom EPP dunnage trays hold components in dedicated pockets through factory handling, transport and return journeys. Specify pocket geometry, select density around the standard 30–60 g/L returnable dunnage range, and compare moulded EPP with PU foam, corrugated board and EPS for protection, cleaning and repeated handling. Send PARK Nonwoven your CAD drawings, payload, pallet or tote footprint and cleaning conditions to request a custom quotation for your OEM or Tier-1 supply loop in India.',
+  bodyIntro: 'Custom EPP trays and foam dunnage hold components in dedicated pockets through factory handling, transport and return journeys. EPP returnable packaging boxes combine fitted protection with a planned collection and reuse loop. Specify pocket geometry, select density around the standard 30–60 g/L returnable dunnage range, and compare moulded EPP with PU foam, corrugated board and EPS for protection, cleaning and repeated handling. Send PARK Nonwoven your CAD drawings, payload, pallet or tote footprint and cleaning conditions to request a custom quotation for your OEM or Tier-1 supply loop in India.',
   readMinutes: 8,
   heroImage: '/images/products/branded/reusable-industrial-containers.webp',
   heroAlt: 'PARK Nonwoven EPP returnable industrial container with separate component compartments',

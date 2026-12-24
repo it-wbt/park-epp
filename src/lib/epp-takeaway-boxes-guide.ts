@@ -6,7 +6,7 @@ export const eppTakeawayArticle = {
   title: 'EPP Takeaway Boxes & Reusable Insulated Transport Containers: A Complete B2B Guide',
   category: 'Insulated food transport',
   intro: 'Plan reusable EPP takeaway boxes around your trays, delivery routes, cleaning process and return trips. Compare EPP with single-use thermocol before requesting a quote.',
-  bodyIntro: 'An EPP takeaway box is a lightweight thermal box for food delivery, used to move packed meals and chilled goods in bulk. This guide shows fleet buyers what to check before replacing disposable thermocol boxes, from stacking loaded EPP delivery boxes to bringing empty ones back for the next run.',
+  bodyIntro: 'EPP food boxes are lightweight insulated containers for takeaway meals, catering and chilled goods transported in bulk. This guide shows fleet buyers what to check before replacing disposable thermocol boxes, from stacking loaded EPP delivery boxes to bringing empty ones back for the next run.',
   readMinutes: 6,
   heroImage: '/images/products/branded/stackable-delivery-boxes.webp',
   heroAlt: 'PARK Nonwoven stackable grey EPP takeaway box with a removable lid for commercial food delivery',

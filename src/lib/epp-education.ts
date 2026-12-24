@@ -14,8 +14,8 @@ export const eppSources: EppSource[] = [
 export const eppOverview: EppReference & {eyebrow: string; title: string; summary: string; detail: string} = {
   eyebrow: 'UNDERSTANDING EPP',
   title: 'Lightweight foam. A considered engineering choice.',
-  summary: 'Expanded polypropylene, or EPP, is a thermoplastic bead foam with a predominantly closed-cell structure.',
-  detail: 'EPP foam properties include low weight, impact cushioning and thermal insulation. Air-filled beads form components whose response depends on grade, moulded density and geometry.',
+  summary: 'Expanded Polypropylene (EPP) is a lightweight polypropylene foam with a predominantly closed-cell bead structure.',
+  detail: 'EPP foam material combines low weight, impact cushioning and thermal insulation. EPP moulding fuses expanded beads into parts whose response depends on grade, moulded density and geometry.',
   sourceIds: ['bewi-epp'],
 };
 

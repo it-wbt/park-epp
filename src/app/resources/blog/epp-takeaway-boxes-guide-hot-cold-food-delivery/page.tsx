@@ -9,8 +9,8 @@ import {organizationId} from '../../../../lib/company';
 import {eppTakeawayArticle as article, eppTakeawayDescription as articleDescription, eppTakeawayFaqs, eppTakeawaySections, eppTakeawayTakeaways} from '../../../../lib/epp-takeaway-boxes-guide';
 import {faqSchema} from '../../../../lib/faq-schema';
 
-const title = 'EPP Takeaway Boxes: B2B Food Delivery Guide | PARK';
-const description = 'A B2B guide to EPP takeaway boxes for hot meals and chilled deliveries. Compare EPP thermo boxes with thermocol and plan a returnable route trial.';
+const title = 'EPP Food Boxes & Insulated Containers: B2B Guide | PARK';
+const description = 'Specify EPP food boxes and insulated containers for takeaway and catering fleets. Compare materials, plan return routes and prepare a bulk quote brief.';
 const siteOrigin = origin.replace(/\/$/,'');
 const articleUrl = `${siteOrigin}${article.href}`;
 

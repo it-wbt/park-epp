@@ -7,7 +7,7 @@ import {eppDunnageArticle as article,eppDunnageDescription as description,eppDun
 import {origin} from '../../../../lib/catalog';
 
 const siteOrigin=origin.replace(/\/$/,'');
-const title='EPP Trays & Custom Dunnage Boxes in India | PARK Nonwoven';
+const title='EPP Foam Dunnage & Returnable Packaging Boxes | PARK';
 export const metadata:Metadata={
   title:{absolute:title},description,
   alternates:{canonical:article.href},

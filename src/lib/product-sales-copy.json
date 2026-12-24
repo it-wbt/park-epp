@@ -87,7 +87,7 @@
       "Resilient foam structure"
     ],
     "uses": "Vehicle interior assemblies",
-    "detail": "EPP combines low weight with a resilient cellular structure, making it useful where a component needs to fit a vehicle assembly or protect parts during handling. Moulded shapes can incorporate cavities, ribs and locating features. Match the finished design to the space, loading and temperature conditions of your application."
+    "detail": "EPP solutions for automotive assemblies combine low weight with moulded cavities, ribs and locating features. Develop each component around vehicle interfaces, load cases and temperature conditions. Share OEM drawings, quantities and validation requirements for a custom manufacturing quote."
   },
   "vehicle-protective-inserts": {
     "summary": "Protect vehicle parts in transit with EPP inserts shaped to hold them in place.",
@@ -177,7 +177,7 @@
       "Reusable protective format"
     ],
     "uses": "Electronics and industrial component packing",
-    "detail": "Custom EPP foam packaging can locate a component in fitted pockets and support areas. Set the cavity geometry around vulnerable surfaces, connectors, handling and removal; test the complete pack with representative products and transport conditions."
+    "detail": "Custom EPP foam packaging and foam dunnage locate industrial components in fitted pockets and support areas. Set the cavity geometry around vulnerable surfaces, connectors, handling and removal; test the complete pack with representative products and transport conditions."
   },
   "stackable-delivery-boxes": {
     "summary": "Reusable, insulated EPP takeaway boxes for meal delivery and catering routes. Stack neatly, carry easily and reuse.",
@@ -187,7 +187,7 @@
       "Lightweight and reusable"
     ],
     "uses": "Meal delivery, catering and food distribution",
-    "detail": "Use EPP takeaway boxes for meal delivery and catering. The lightweight, insulated format is designed for practical carrying and stacking. Choose the thermal food box’s inner size around meal packs and the stacking layout around your vehicle or storage space; check the complete packed setup against the route’s temperature needs."
+    "detail": "Use EPP food boxes for takeaway meal delivery and catering. These EPP insulated containers support practical carrying and stacking. Choose the inner size around meal packs and the stacking layout around your vehicle or storage space; check the complete packed setup against the route’s temperature needs."
   },
   "catering-transport-boxes": {
     "summary": "Reusable EPP catering transport boxes for insulated meal delivery and food distribution.",
@@ -197,7 +197,7 @@
       "Reusable transport design"
     ],
     "uses": "Catering, kitchens and meal transport",
-    "detail": "Reusable EPP catering boxes for hot and cold food are designed around meal containers, loading order and the delivery route. Specify payload, trip duration, stacking, cleaning and return handling, then validate the complete pack against the required time-temperature profile."
+    "detail": "Reusable EPP food boxes and insulated containers for catering are designed around meal packs, loading order and the delivery route. Specify payload, trip duration, stacking, cleaning and return handling, then validate the complete pack against the required time-temperature profile."
   },
   "foldable-insulated-boxes": {
     "summary": "Insulated EPP boxes designed to reduce empty storage and return volume.",
@@ -217,7 +217,7 @@
       "Lightweight construction"
     ],
     "uses": "Factory logistics and component transport",
-    "detail": "Reusable industrial packaging works when the container, dunnage and return route are planned together. Set component locations, stacking loads, cleaning, inspection and empty storage around the actual handling cycle."
+    "detail": "PARK is an EPP box manufacturer and supplier for custom industrial handling formats. Plan each EPP container, foam dunnage insert and return route together. Specify part locations, stacking loads, cleaning and empty storage for EPP reusable packaging and returnable packaging boxes."
   },
   "reusable-industrial-coolers": {
     "summary": "Reusable EPP cooler boxes for temperature-sensitive transport and distribution.",
@@ -227,7 +227,7 @@
       "Returnable transport format"
     ],
     "uses": "Insulated distribution and delivery",
-    "detail": "Specify a reusable EPP cooler as a complete cold chain container. When specifying insulated boxes for frozen food such as ice cream, define the payload, coolant, route duration, ambient conditions, closure and cleaning process, then validate the temperature profile with representative tests."
+    "detail": "Specify reusable EPP insulated boxes as complete cold-chain containers. For frozen food such as ice cream, define payload, coolant, route duration, ambient conditions, closure and cleaning, then validate the temperature profile with representative tests."
   },
   "lightweight-foam-pallets": {
     "summary": "Lightweight EPP pallet forms for moving packaged goods.",
@@ -297,7 +297,7 @@
       "Energy-absorbing foam"
     ],
     "uses": "Protective helmet development",
-    "detail": "EPP?s low weight and energy-absorbing cellular structure make it useful for liner development. Moulded profiles can follow the head shape and provide space for ventilation and assembly features. The liner needs to be evaluated within the complete helmet, including its shell, retention system and intended protective use."
+    "detail": "EPP solutions for safety and impact protection include lightweight moulded helmet liners. Profiles can follow the head shape and provide space for ventilation and assembly features. Evaluate the liner within the complete helmet, including its shell, retention system and intended protective use."
   },
   "foam-insole-components": {
     "summary": "Shaped EPP support cores for footwear assemblies.",
@@ -407,7 +407,7 @@
       "Reusable packaging format"
     ],
     "uses": "Battery-module handling and protective packaging development",
-    "detail": "Custom EPP battery module packaging can be developed around the module envelope, connector clearance and intended handling process. Share dimensions, quantity and return arrangements so the protective packaging layout can be reviewed with the complete pack. It does not establish shipping approval, fire containment or battery safety compliance."
+    "detail": "Lithium-ion battery pack EPP packaging is developed around the module envelope, connector clearance and handling process. For cell packaging, define pockets and terminal clearance. Share dimensions, bulk quantity and return arrangements to review the complete pack. EPP packaging does not establish shipping approval, fire containment or battery safety compliance."
   },
   "energy-absorbers-for-bumpers": {
     "summary": "Moulded EPP bumper energy absorbers developed around vehicle geometry and load cases.",
@@ -457,7 +457,7 @@
       "Integrated assembly features"
     ],
     "uses": "Drone body, equipment integration and protective packaging development",
-    "detail": "Custom EPP drone components can be shaped around the body, installed equipment, interfaces and defined impact requirements. Share the assembly envelope and operating conditions; evaluate the finished component in the complete drone design."
+    "detail": "PARK develops EPP solutions for drone industries around OEM drawings, installed equipment and assembly interfaces. Specify lightweight moulded EPP drone components against operating conditions and impact requirements, then validate them in the complete drone."
   },
   "solar-cells-packaging": {
     "summary": "Custom EPP packaging for organising and protecting solar cells and panels during handling and transport.",
@@ -467,7 +467,7 @@
       "Lightweight handling"
     ],
     "uses": "Solar-cell and solar-panel handling, storage and packaging development",
-    "detail": "Moulded EPP supports can be arranged around the panel or cell dimensions, surface constraints and desired pack quantity. The final layout should be evaluated with the actual product, handling route and stacking conditions before release."
+    "detail": "EPP solar cells packaging uses moulded supports arranged around cell or panel dimensions, surface constraints and pack quantity. Develop solar cell protective foam packaging around the actual product, handling route and stacking conditions, then evaluate the complete pack before release."
   },
   "hard-disks-packaging": {
     "summary": "Custom compartmented EPP packaging for hard disk storage and transport.",
