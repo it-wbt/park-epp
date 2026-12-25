@@ -47,15 +47,17 @@ Existing catalogue audits were run and have these failures. Their assertions or 
 | `scripts/verify-epp-only.mjs` | Rejects the existing visible “EPP vs EPS” guide link under its blanket EPS prohibition. That link and wording are present in the before snapshot and intentionally preserved. |
 | `scripts/verify-product-sales.mjs` | Expects 39 sales-copy records; the existing catalogue has 50. This update changes no record counts. |
 
-## Google Ads and enquiry verification
+## Google Ads, Analytics and enquiry verification
 
-The client subsequently supplied Google Ads tag ID `AW-17104297762` and approved installing the base tag. `src/components/GoogleAdsTag.tsx` now loads it once through the root layout using Next.js `afterInteractive` scripts. The command queue is initialized before the external loader. Stable script IDs and root-layout placement retain the tag across client navigation without adding a second loader or configuration command. The privacy page now discloses the Google Ads tag instead of claiming there are no advertising trackers.
+The client subsequently supplied Google Ads tag ID `AW-17104297762` and Analytics measurement ID `G-ETBDBDFSPC`. `src/components/GoogleAdsTag.tsx` configures both destinations through one root-layout loader using Next.js `afterInteractive` scripts. The command queue is initialized before the external loader. Stable script IDs and root-layout placement retain the tag across client navigation without adding another loader or repeating either destination's configuration. The privacy page discloses Google Ads and Google Analytics measurement.
 
-`node scripts/verify-google-ads-tag.mjs` passed against the production export: all 117 application HTML files contain the base tag, one loader/configuration per document, no duplicate on client navigation, and no enquiry conversion events on page load. Search-engine verification token files are excluded because they are not application pages. External Google requests were stubbed; no live Ads data was sent and Google Ads account connectivity was not tested.
+`node scripts/verify-google-ads-tag.mjs` checks the production export for both destination IDs, one loader and one configuration per destination per document, no duplicate on client navigation, and no enquiry conversion events on page load. Search-engine verification token files are excluded because they are not application pages. External Google requests are stubbed; no live measurement data is sent by this local test. Account-side data receipt is verified separately through Google Analytics Realtime and Google Ads diagnostics after deployment.
 
 Enquiry conversion tracking is still pending the conversion label/event snippet, for example `AW-17104297762/CONVERSION_LABEL`. The provided screenshot contains only the base ID. No conversion label was guessed, and no conversion event was attached to a button click or page load. Enquiry success/rejection behavior remains unchanged. Once the real label is supplied, the conversion event should be connected to confirmed successful enquiry submission.
 
-This follow-up has not been deployed. After deployment, use Google Ads “Test connection” to check the actual published site.
+The Analytics follow-up uses the existing gtag.js setup and does not add a second script loader or a custom page-view event. Initial page views use the Analytics destination's default behavior; enhanced measurement, including browser-history changes, remains controlled by the Analytics stream settings. No enquiry field values, names, email addresses or phone numbers are passed to the tag by this implementation.
+
+After deployment, check Google Analytics Realtime while visiting the published site and use Google Ads “Test connection” to check the Ads destination. The Analytics measurement ID is separate from the still-missing Ads enquiry conversion label.
 
 ## Excluded terms and product confirmation
 
